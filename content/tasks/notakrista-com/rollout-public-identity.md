@@ -28,6 +28,7 @@ Track the overhaul and synchronization of public profiles, resume, GitHub presen
 
 ## Related
 
+- [[projects/notakrista-com/brand-assets|Personal Brand Assets & Identity Media]]
 - [[resume]]: Live Curriculum Vitae on Rockery (English)
 - [[resume/es]]: Live Curriculum Vitae on Rockery (Español)
 - [[projects/notakrista-com/linkedin|LinkedIn Profile Blueprint & Staging]]

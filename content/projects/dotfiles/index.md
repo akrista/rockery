@@ -2,6 +2,7 @@
 title: "Akrista Dotfiles & AI Toolbelt"
 description: Complete architecture, cross-platform configuration, and AI agent toolbelt for the .akrista ecosystem
 date: 2026-08-19
+updated: 2026-11-03
 tags:
   - projects
   - dotfiles
@@ -11,69 +12,75 @@ tags:
 
 # 🛠️ Akrista Dotfiles & Slop AI Toolbelt
 
-The `.akrista` repository is the unified, cross-platform configuration hub powering my developer environments across Debian/Ubuntu Linux, Android (Termux), and Windows.
+The [`.akrista`](https://github.com/akrista/.akrista) repository is the unified, cross-platform configuration hub powering developer environments across **Debian/Ubuntu/Fedora Linux**, **Android (Termux)**, and **Windows**.
 
 ---
 
 ## 🏛️ Core Architecture
 
-```
+```text
 ~/.akrista/
 ├── config/                      # Traditional tools & shell configurations
 │   ├── alacritty/               # Terminal emulator (MesloLGS NF, Monokai Pro / Gruvbox)
 │   ├── bash/                    # 1:1 synchronized .bashrc with Zsh
+│   ├── containers/              # Podman / OCI containers.conf
 │   ├── docker/                  # daemon.json log-rotation and live-restore
 │   ├── enhancer-for-youtube/    # Custom browser player settings & theme
 │   ├── env/                     # .env.local machine-specific environment overrides
+│   ├── environment.d/           # Systemd user environment PATH definitions (10-path.conf)
 │   ├── ghostty/                 # Ghostty terminal configuration
 │   ├── git/                     # Base .gitconfig + .gitconfig.local
+│   ├── mise/                    # Mise polyglot tool version manager config.toml
 │   ├── omp/                     # Oh My Posh lambdageneration theme
 │   ├── oxker/                   # Docker/Podman TUI container manager
+│   ├── safing/                  # Safing Portmaster configuration
 │   ├── sqlite/                  # .sqliterc prompt & column formatting
 │   ├── ssh/                     # Modular OpenSSH Include configuration + config.local
 │   ├── sshd/                    # 99-hardening.conf server daemon security
 │   ├── termux/                  # Android Termux customizations
-│   ├── tmux/                    # .tmux.conf + TPM plugins
-│   ├── zed/                     # Zed Editor settings.json template & MCP servers
+│   ├── tmux/                    # .tmux.conf + tpack (TPM-compatible) plugins
+│   ├── zed/                     # Zed Editor settings.json template & keymap.json
 │   ├── zellij/                  # Zellij terminal workspace multiplexer
 │   └── zsh/                     # .zshrc, .zshenv, aliases, prompt, functions (uak)
 ├── slop/                        # Dedicated AI Agent Toolbelt & Skills Hub
-│   ├── claude/                  # Claude Code settings.json (gitignored) + settings.json.example
-│   ├── opencode/                # OpenCode opencode.json (gitignored) + opencode.json.example
-│   ├── mcp/                     # Shared MCP catalog & server definitions (servers.json.example)
-│   ├── skills/
-│   │   ├── custom/              # 🛠️ Handmade custom skills (Tracked in Git)
-│   │   └── README.md            # Skills authoring guide
-│   ├── .agents/skills/          # 📥 Third-party skills from skills.sh (Tracked via skills-lock.json)
-│   ├── skills-lock.json         # 🔒 Skills lockfile for reproducible deployments
-│   ├── agy/                     # Antigravity CLI global rules & skills
-│   ├── pi/                      # Pi Coding Agent configurations
-│   └── README.md                # AI Toolbelt architecture overview
+│   ├── agy/                     # Antigravity CLI configuration (config.json, hooks.json)
+│   ├── claude/                  # Claude Code base settings (settings.json + settings.json.example)
+│   ├── guidelines/
+│   │   └── AGENTS.md            # Single global guideline file, symlinked into every tool
+│   ├── maga/                    # Maga TUI general configuration (config.toml -> ~/.config/maga/config.toml)
+│   ├── opencode/                # OpenCode base configuration (opencode.json, tui.json, themes/)
+│   ├── skills/                  # Handmade custom skills, one flat folder per skill (Tracked in Git)
+│   └── skills-lock.json         # Skills lockfile for custom and community skills
 └── install.ps1                  # Polyglot Bash/PowerShell cross-platform automated installer
 ```
 
 ---
 
-## 🔒 The Centralized Symlink Template Pattern
+## Separation of Duties: `.akrista` vs. `maga`
 
-To prevent private credentials (API keys, SSH hosts, proxy URLs, database connection strings) from being tracked by Git while keeping everything organized in a single repository:
+To avoid conflicts between static dotfile templates and live agent state, responsibilities are cleanly split between **`.akrista`** and **[[maga|Maga]]**:
 
-1. **Templates in Git**: Clean `.example` files (`settings.json.example`, `.env.local.example`, `config.local.example`, `opencode.json.example`) are tracked in Git.
-2. **Local Active Files**: Real working files (`settings.json`, `.env.local`, `config.local`, `opencode.json`) live directly inside `.akrista/config/` and `.akrista/slop/` but are **ignored by `.gitignore`**.
-3. **OS Symlinks**: System target paths (`~/.config/zed/settings.json`, `~/.config/opencode/opencode.json`, `~/.claude/settings.json`, `~/.env.local`, `~/.ssh/config.local`) are symlinked directly to their centralized `.akrista` paths.
+1. **Base Environment & Guidelines (`.akrista`)**:
+   - Bootstraps system packages, runtimes (`bun`, `fnm`, `uv`, `mise`, `rustup`), shells (`zsh`, `bash`, `pwsh-pf` on Windows), and CLI coding agents (**Antigravity**, **Claude Code**, **GitHub Copilot CLI**, **Grok CLI**, **OpenCode**, **Pi**, and **Maga**).
+   - Tracks clean `.example` templates for base harness settings (`slop/claude/settings.json.example`, `slop/opencode/opencode.json.example`, `slop/agy/config.json.example`, `slop/agy/hooks.json.example`) and links `slop/maga/config.toml` to `~/.config/maga/config.toml`.
+   - Symlinks `slop/guidelines/AGENTS.md` into every harness's global instruction path (`~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`, `~/.config/opencode/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.pi/agent/AGENTS.md`).
+2. **MCP Servers & Harness Plugins (`maga`)**:
+   - **[[maga|Maga]]** is the sole owner of global MCP server definitions (`~/.config/maga/mcp.toml`) and per-harness plugin states (`~/.config/maga/plugins.toml`), synchronizing them directly into `~/.claude.json`, `~/.gemini/config/mcp_config.json`, `~/.copilot/mcp-config.json`, `~/.grok/config.toml`, and `~/.config/opencode/opencode.json`.
 
 ---
 
 ## 🧠 Agent Skills Architecture
 
-Skills are synchronized globally across all AI tools:
+Every skill—custom or community—uses the [`skills`](https://skills.sh) CLI and `slop/skills-lock.json`:
 
-- **Custom Skills (`slop/skills/custom/`)**: Personal prompt recipes and operational workflows written in standard `SKILL.md` format.
-- **Community Skills (`slop/.agents/skills/`)**: Third-party skills pulled from `skills.sh` via `npx skills-cli add` and locked in `skills-lock.json`.
-- **Universal Deployment**: `install.ps1` automatically links all skills into `~/.agents/skills/` (Universal root) and `~/.claude/skills/`.
+- **Custom Skills (`slop/skills/<skill-name>/`)**: Hand-authored operational workflows tracked directly in Git as flat `SKILL.md` directories (such as [[rockery-skills|Rockery PKB Skills]], `masonite-best-practices`, `tsql-development`, `tiger-style`) and registered in `slop/skills-lock.json` under `source: "Akrista/.akrista"`.
+- **Community Skills**: Third-party skills locked in `slop/skills-lock.json` (symlinked from `~/skills-lock.json`).
+- **Universal Deployment**: `install.ps1` runs `bunx skills experimental_install` to restore all locked skills into `~/.agents/skills/` (and symlinks them into `~/.gemini/config/skills/` and `~/.claude/skills/`).
 
 ---
 
-## 🔗 Related Daily Notes
+## 🔗 Related Notes
 
+- [[maga|Maga: Unified AI Harness Manager]]: Rust TUI managing global MCPs and harness plugins
+- [[workspace-standardization|Workspace Standardization]]: Multi-device and server standardization roadmap
 - [[daily/2026/08/2026-08-19-dotfiles-modernization-and-slop|2026-08-19; Overhaul of Dotfiles & Slop AI Toolbelt]]

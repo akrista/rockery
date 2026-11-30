@@ -58,6 +58,7 @@ Additionally, the project involves migrating and consolidating existing standalo
 
 ## Related
 
+- [[projects/notakrista-com/brand-assets|Personal Brand Assets & Identity Media]]
 - [[resume]]: Live Curriculum Vitae (English)
 - [[resume/es]]: Live Curriculum Vitae (Español)
 - [[projects/notakrista-com/linkedin|LinkedIn Profile Blueprint & Staging]]

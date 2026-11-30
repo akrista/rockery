@@ -25,15 +25,15 @@ ClicData's REST API can read and manage almost everything the UI does: dashboard
 
 ## Standards
 
-| Topic      | Detail                                                                    |
-| ---------- | ------------------------------------------------------------------------- |
-| Base URL   | `https://api.clicdata.com/{resource}` (always singular)                   |
+| Topic      | Detail                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------- |
+| Base URL   | `https://api.clicdata.com/{resource}` (always singular)                                 |
 | Version    | `api_version=` is **required**; each endpoint accepts its own version (see table below) |
-| Body       | JSON, with `Content-Type: application/json`                               |
-| Verbs      | GET read · POST create · PUT update · DELETE delete                       |
-| Dates      | ISO 8601 in **UTC** (`2019-01-22 08:55:59`)                               |
-| Pagination | `page` (from 1) and `page_size` (**max 100**)                             |
-| Quota      | Calls per month depending on plan; a throttling setting exists to avoid exhausting it |
+| Body       | JSON, with `Content-Type: application/json`                                             |
+| Verbs      | GET read · POST create · PUT update · DELETE delete                                     |
+| Dates      | ISO 8601 in **UTC** (`2019-01-22 08:55:59`)                                             |
+| Pagination | `page` (from 1) and `page_size` (**max 100**)                                           |
+| Quota      | Calls per month depending on plan; a throttling setting exists to avoid exhausting it   |
 
 ### Responses
 
@@ -44,14 +44,14 @@ List: `{ success, pagination: { result_count, result_total_count, current_page, 
 
 ## Authentication
 
-Create an *API App* under **Menu → Account → API Apps** and pick the mode:
+Create an _API App_ under **Menu → Account → API Apps** and pick the mode:
 
-| Mode                      | Usage                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| **API Key**               | Header `CLICDATA-API-KEY` or `X-Api-Key`. Simplest option.                                       |
+| Mode                      | Usage                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| **API Key**               | Header `CLICDATA-API-KEY` or `X-Api-Key`. Simplest option.                               |
 | OAuth2 Client Credentials | `POST /oauth20/token` with `grant_type=client_credentials`, `client_id`, `client_secret` |
-| OAuth2 Authorization Code | `GET /oauth20/authorize` → `code` (valid 60 s) → `POST /oauth20/token`                 |
-| Basic Auth                | `client_id` + username/password                                                        |
+| OAuth2 Authorization Code | `GET /oauth20/authorize` → `code` (valid 60 s) → `POST /oauth20/token`                   |
+| Basic Auth                | `client_id` + username/password                                                          |
 
 - OAuth: header `Authorization: Bearer <access_token>`; the token lasts **60 min** (Client Credentials: request a new one; Authorization Code: use the `refresh_token`).
 - OAuth scopes (pattern `<resource>_read` / `<resource>_write`): `account`, `apiapps`, `connection`, `data`, `dataloader`, `dashboard`, `binder`, `schedule` (+ `schedule_trigger`), `role`, `folder`, `insight`, `object`, `user`, `table`, `task`, `dataflow`, `report_read`, `mediadocument`, `filestorage`, `datastream`, `datascript`, `menu`.
@@ -68,44 +68,44 @@ curl -H "CLICDATA-API-KEY: $CLICDATA_TOKEN" \
 
 The version the spec declares per group (use that one):
 
-| `api_version` | Groups |
-| ------------- | ------ |
-| `2022.01` | account, apiapps, binder, bulkdata, connection, dashboard, data, dataflow, dataloader, datastream, folder, livelink, object, role, schedule, task, team, view, and `user` (except the rows below) |
-| `2024.06` | datascript, files |
-| `2025.2` | menu, and 6 `user` operations |
-| `2025.3` | table |
-| `2026.3` | insight |
+| `api_version` | Groups                                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `2022.01`     | account, apiapps, binder, bulkdata, connection, dashboard, data, dataflow, dataloader, datastream, folder, livelink, object, role, schedule, task, team, view, and `user` (except the rows below) |
+| `2024.06`     | datascript, files                                                                                                                                                                                 |
+| `2025.2`      | menu, and 6 `user` operations                                                                                                                                                                     |
+| `2025.3`      | table                                                                                                                                                                                             |
+| `2026.3`      | insight                                                                                                                                                                                           |
 
 ## Endpoints (spec 2026.3)
 
 Standard CRUD = `GET /x` (list), `POST /x` (create), `GET|PUT|DELETE /x/{id}`. Only the extra routes are listed.
 
-| Group | Base | Extras |
-| ----- | ---- | ------ |
-| Account | `/account` | `GET` only (usage and limits) |
-| ApiApplication | `/apiapps` | `POST /apiapps/{id}/token/revoke`, `/token/{token_id}/revoke` |
-| Binder | `/binder` | `POST /binder/{id}/tab`, `PUT|DELETE /binder/{id}/tab/{tab_id}` |
-| Connection | `/connection` | CRUD |
-| Dashboard | `/dashboard` | `/{id}/filter`, `/{id}/formula`, `/{id}/widget` (CRUD each) · `GET /{id}/snapshot` · `GET /{id}/thumbnail` |
-| Table | `/table` | `POST /{id}/refresh` · `GET|PUT /{id}/schema` |
-| Data (rows) | `/data/{table_id}` | `POST /select` · `/insert` · `/update` · `/delete` |
-| BulkData (async) | `/bulkdata/{table_id}` | `POST|PUT|DELETE` on `/csv` and `/json` (append, update/append, delete) |
-| DataFlow | `/dataflow` | `/{id}/nodes`, `/{id}/annotations` (CRUD) · `POST /{id}/run` |
-| DataLoader | `/dataloader` | CRUD |
-| DataScript | `/datascript` | `POST /run/{id}` · `GET /{id}/run` · `GET /{id}/run/{run_id}` |
-| DataStream | `/datastream` | `POST /run/{id}` |
-| Files | `/files` | `GET /{id}/download` · `POST /{id}/upload` |
-| Folder | `/folder` | CRUD |
-| Insights | `/insight` | `POST /{id}/copy` |
-| LiveLink | `/livelink` | `POST /session` · `GET|DELETE /session/{token}` · `GET|POST /user/{user_id}/token` · `DELETE /user/{user_id}/token/{token}` |
-| Menu | `/menu` | `GET` only |
-| Object | `/object` | `GET /object`, `GET /object/{thumbprint}` |
-| Role | `/role` | CRUD |
-| Schedule | `/schedule` | `POST /trigger/{id}` |
-| Task | `/task` | `GET` only (status of async tasks) |
-| Team | `/team` | `POST|DELETE /{id}/user` · `POST|DELETE /{id}/parameter` |
-| User | `/user` | `GET /user/me` · `POST /{id}/logout` · `PUT /{id}/password` |
-| View | `/view` | `GET|PUT|DELETE` (no create) · `POST /{id}/cache` |
+| Group            | Base                   | Extras                                                                                                     |
+| ---------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Account          | `/account`             | `GET` only (usage and limits)                                                                              |
+| ApiApplication   | `/apiapps`             | `POST /apiapps/{id}/token/revoke`, `/token/{token_id}/revoke`                                              |
+| Binder           | `/binder`              | `POST /binder/{id}/tab`, `PUT                                                                              | DELETE /binder/{id}/tab/{tab_id}` |
+| Connection       | `/connection`          | CRUD                                                                                                       |
+| Dashboard        | `/dashboard`           | `/{id}/filter`, `/{id}/formula`, `/{id}/widget` (CRUD each) · `GET /{id}/snapshot` · `GET /{id}/thumbnail` |
+| Table            | `/table`               | `POST /{id}/refresh` · `GET                                                                                | PUT /{id}/schema`                 |
+| Data (rows)      | `/data/{table_id}`     | `POST /select` · `/insert` · `/update` · `/delete`                                                         |
+| BulkData (async) | `/bulkdata/{table_id}` | `POST                                                                                                      | PUT                               | DELETE`on`/csv`and`/json` (append, update/append, delete)          |
+| DataFlow         | `/dataflow`            | `/{id}/nodes`, `/{id}/annotations` (CRUD) · `POST /{id}/run`                                               |
+| DataLoader       | `/dataloader`          | CRUD                                                                                                       |
+| DataScript       | `/datascript`          | `POST /run/{id}` · `GET /{id}/run` · `GET /{id}/run/{run_id}`                                              |
+| DataStream       | `/datastream`          | `POST /run/{id}`                                                                                           |
+| Files            | `/files`               | `GET /{id}/download` · `POST /{id}/upload`                                                                 |
+| Folder           | `/folder`              | CRUD                                                                                                       |
+| Insights         | `/insight`             | `POST /{id}/copy`                                                                                          |
+| LiveLink         | `/livelink`            | `POST /session` · `GET                                                                                     | DELETE /session/{token}`·`GET     | POST /user/{user_id}/token`·`DELETE /user/{user_id}/token/{token}` |
+| Menu             | `/menu`                | `GET` only                                                                                                 |
+| Object           | `/object`              | `GET /object`, `GET /object/{thumbprint}`                                                                  |
+| Role             | `/role`                | CRUD                                                                                                       |
+| Schedule         | `/schedule`            | `POST /trigger/{id}`                                                                                       |
+| Task             | `/task`                | `GET` only (status of async tasks)                                                                         |
+| Team             | `/team`                | `POST                                                                                                      | DELETE /{id}/user`·`POST          | DELETE /{id}/parameter`                                            |
+| User             | `/user`                | `GET /user/me` · `POST /{id}/logout` · `PUT /{id}/password`                                                |
+| View             | `/view`                | `GET                                                                                                       | PUT                               | DELETE`(no create) ·`POST /{id}/cache`                             |
 
 ### Notes across versions
 
@@ -115,17 +115,18 @@ Standard CRUD = `GET /x` (list), `POST /x` (create), `GET|PUT|DELETE /x/{id}`. O
 
 ## Useful read endpoints
 
-| Endpoint | Purpose |
-| -------- | ------- |
-| `GET /dashboard` | Dashboard inventory |
-| `GET /table` | Freshness: `last_refresh_date`, `last_data_update_date`, `last_process_status` |
-| `GET /dashboard/{id}/widget` | Metrics: `ID2` (KPI) and `CH1`–`CH8` (chart) widgets |
+| Endpoint                     | Purpose                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `GET /dashboard`             | Dashboard inventory                                                            |
+| `GET /table`                 | Freshness: `last_refresh_date`, `last_data_update_date`, `last_process_status` |
+| `GET /dashboard/{id}/widget` | Metrics: `ID2` (KPI) and `CH1`–`CH8` (chart) widgets                           |
 
 Filtering by name or folder is **local** (on `name`/`folder_path`); the API does not do it.
 
 ## Ideas to explore
 
 > [!todo]
+>
 > - Detect failed tables with `GET /task` instead of inferring it from the table fields.
 > - Trigger a refresh with `POST /table/{id}/refresh` or `POST /schedule/trigger/{id}` after a load.
 > - Read data with `POST /data/{id}/select` to validate numbers against SQL.
@@ -153,12 +154,12 @@ Observed behavior:
 
 ClicData exposes an MCP server that gives an agent **read-only** access to the account, with the permissions of the authenticated user.
 
-| Field    | Value                                                          |
-| -------- | -------------------------------------------------------------- |
-| URL      | `https://api.clicdata.com/mcp` (streamable HTTP)               |
+| Field    | Value                                                                           |
+| -------- | ------------------------------------------------------------------------------- |
+| URL      | `https://api.clicdata.com/mcp` (streamable HTTP)                                |
 | Auth     | Header `CLICDATA-API-KEY` (or `X-Api-Key`); `Authorization: Bearer` returns 401 |
-| Protocol | MCP `2025-03-26`, server `2026.4.198.0`                        |
-| Key      | From an API App in API Key mode (**Menu → Account → API Apps**) |
+| Protocol | MCP `2025-03-26`, server `2026.4.198.0`                                         |
+| Key      | From an API App in API Key mode (**Menu → Account → API Apps**)                 |
 
 Install in Claude Code (user scope, so the key stays out of any repo):
 
@@ -169,21 +170,21 @@ claude mcp add --scope user --transport http clicdata https://api.clicdata.com/m
 
 ### Tools (14)
 
-| Type | Tools |
-| ---- | ----- |
-| Discovery (`describe_*`) | `describe_dashboard_fields`, `describe_table_fields`, `describe_schedule_fields`, `describe_user_fields`, `describe_query_data_parameters` |
-| Dashboards | `list_dashboards`, `get_dashboard` (config, live link, usage, widgets) |
-| Tables | `list_tables`, `get_table`, `get_table_schema`, `query_data` (paged rows with `columns`, `groupByColumns`, `aggregations`, `filters`, `sortOrders`) |
-| Schedules | `list_schedules`, `get_schedule` |
-| User | `get_me` |
+| Type                     | Tools                                                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Discovery (`describe_*`) | `describe_dashboard_fields`, `describe_table_fields`, `describe_schedule_fields`, `describe_user_fields`, `describe_query_data_parameters`          |
+| Dashboards               | `list_dashboards`, `get_dashboard` (config, live link, usage, widgets)                                                                              |
+| Tables                   | `list_tables`, `get_table`, `get_table_schema`, `query_data` (paged rows with `columns`, `groupByColumns`, `aggregations`, `filters`, `sortOrders`) |
+| Schedules                | `list_schedules`, `get_schedule`                                                                                                                    |
+| User                     | `get_me`                                                                                                                                            |
 
 > [!important] Mandatory server rule
 > Before any `list_*` / `get_*` / `query_data` call for a resource, call its `describe_*` tool and **wait** for the result (not in the same batch). `list`/`get` accept `fields` (dot notation, `*` for everything): request only what you need.
 
 ### MCP vs REST API
 
-| I need to… | Use |
-| ---------- | --- |
-| Explore, query rows, review dashboards/tables from Claude | MCP |
+| I need to…                                                  | Use                             |
+| ----------------------------------------------------------- | ------------------------------- |
+| Explore, query rows, review dashboards/tables from Claude   | MCP                             |
 | Write data, refresh tables, trigger schedules, manage users | REST API (the MCP is read-only) |
-| Scripted automation | REST API |
+| Scripted automation                                         | REST API                        |

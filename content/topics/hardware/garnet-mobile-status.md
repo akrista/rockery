@@ -13,19 +13,19 @@ Live inventory of the **Redmi Note 13 Pro 5G ([[redmi-note-13-pro-5g|garnet]])**
 
 ## Phone Status
 
-Snapshot taken **2026-10-12** via `dumpsys` / `getprop`.
+Snapshot taken **2026-11-15** via `dumpsys` / `getprop` (right after the LineageOS 24.0 upgrade; previous snapshot 2026-10-12).
 
-| Property       | Value                                                         |
-| -------------- | ------------------------------------------------------------- |
-| OS             | LineageOS 23.2 (Android 16), build `BP4A.251205.006`          |
-| Active slot    | `_a`                                                          |
-| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                        |
-| Battery        | 87 %, charging (AC + USB)                                     |
-| Battery health | 4.903 / 5.100 mAh design → **~96 %**                          |
-| Storage        | 157 GB used / 485 GB total (33 %)                             |
-| Uptime         | 20 h 52 m                                                     |
-| Root           | Magisk + Shamiko (see [[setup-magisk-play-integrity-garnet]]) |
-| Remote access  | ADB over USB (`5d7f0a9e`) and Wi-Fi (`192.168.0.16:5555`)     |
+| Property       | Value                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------- |
+| OS             | LineageOS 24.0 (Android 17), patch `2026-11-01`, build `d5a6ba7b05` (20261114 nightly) |
+| Active slot    | `_b` (sideload switched it from `_a`; ROM + GApps + Magisk all on `_b`)                |
+| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                 |
+| Battery        | 71 %, discharging                                                                      |
+| Battery health | 4.903 / 5.100 mAh design → **~96 %**                                                   |
+| Storage        | 163 GB used / 462 GB total (36 %)                                                      |
+| Uptime         | 6 m (post-upgrade first boot)                                                          |
+| Root           | Magisk 31.0 + Shamiko (see [[setup-magisk-play-integrity-garnet]])                     |
+| Remote access  | ADB over USB (`5d7f0a9e`) and Wi-Fi (`192.168.0.16:5555`)                              |
 
 ## Mobile Lines
 

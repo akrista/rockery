@@ -1,6 +1,7 @@
 ---
 title: Workspace Standardization
 date: 2026-08-14
+updated: 2026-11-03
 tags:
   - projects
   - dotfiles
@@ -42,15 +43,15 @@ Success looks like: sitting down at any laptop, reaching any server with the sam
 
 All under `github.com/akrista`:
 
-| Repo                | Purpose                                                      |
-| ------------------- | ------------------------------------------------------------ |
-| `.akrista`          | Dotfiles                                                     |
-| `nvim`              | Editor config                                                |
-| `pwsh-pf`           | Dotfiles for Windows (PowerShell profile)                    |
-| `maga`              | Manages the AI harnesses (MCP servers and plugins)           |
-| `selfhost`          | Self-hosting configs                                         |
-| `notakrista.com`    | Personal site/blog                                           |
-| `claude-code-proxy` | Claude Code proxy, run on the Contabo VPS / personal servers |
+| Repo                | Purpose                                                                      |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `.akrista`          | Cross-platform dotfiles, shell config, and `slop/` AI agent toolbelt         |
+| `maga`              | Rust TUI & canonical registry for MCP servers and harness plugins ([[maga]]) |
+| `nvim`              | Neovim editor configuration                                                  |
+| `pwsh-pf`           | Windows PowerShell 7 profile and CLI bootstrap                               |
+| `selfhost`          | Self-hosting configs                                                         |
+| `notakrista.com`    | Personal site/blog                                                           |
+| `claude-code-proxy` | Claude Code proxy, run on the Contabo VPS / personal servers                 |
 
 ## Networking
 
@@ -62,15 +63,14 @@ All servers are already connected via Newt/Pangolin tunnels; see [[network]] for
 
 ## AI agent roster
 
-Currently in active use: **Claude Code**, **OpenCode**, **Google Antigravity**, and **Pi Agent**.
-
-**Maga** manages these AI harnesses: it keeps their MCP servers and plugins in sync from a single place.
+Currently in active use and bootstrapped via [[dotfiles|`.akrista`]]: **Claude Code**, **OpenCode**, **Google Antigravity (`agy`)**, **GitHub Copilot CLI**, **Grok CLI**, and **Pi Agent** — with **[[maga|Maga]]** synchronizing global MCP servers and plugins across the five MCP-capable harnesses.
 
 > [!todo] Assign each tool a clear lane by task type, rather than switching between them ad hoc for the same kind of work. Current thinking:
 >
 > - **Claude Code**; daily driver for reasoning-heavy work: infra debugging, cross-repo work, this PKB.
 > - **OpenCode**; the always-on layer once headless via systemd: background/scheduled jobs, remote access from any laptop to work already in progress.
 > - **Antigravity**; front-end-heavy or greenfield work where its browser subagent (real in-browser testing/QA) pays off; e.g. notakrista.com.
+> - **GitHub Copilot CLI & Grok CLI**; fast terminal-native interactive assistants synchronized with the same MCP and plugin surface via [[maga]].
 > - **Pi Agent**; minimal, hackable, TypeScript-extensible; best suited to building custom tooling/skills tied into the toolbelt repos rather than general-purpose coding.
 
 This is a working hypothesis, not a settled decision; revisit as the OpenCode systemd setup and the rest of the toolbelt standardization happen.
@@ -85,6 +85,11 @@ Not yet decided, revisit later:
 
 ## Progress
 
+### 2026-11-03
+
+- Shipped **[[maga|Maga]] (`v0.1.0`)** and integrated it into [[dotfiles|`.akrista`]] (`slop/maga/config.toml`), replacing static per-harness MCP `.example` templates with two-way canonical reconciliation across Antigravity, Claude Code, GitHub Copilot, Grok CLI, and OpenCode.
+- Added **Grok CLI** to the `.akrista` agent bootstrap and removed deprecated `workmux` hooks/configs.
+
 ### 2026-08-14
 
 - Captured the current environment inventory, toolbelt repos, and AI agent roster as a starting point.
@@ -92,6 +97,7 @@ Not yet decided, revisit later:
 
 ## Related
 
+- [[maga]]: Unified Rust TUI for global MCP servers and harness plugins
 - [[dotfiles]]: Unified dotfiles ecosystem and multi-OS installer consolidation
 - [[masonite-starter-kit]]: Modern Python MVC starter kit
 - [[infrastructure-tuning]]: tuning for the two personal servers this project sits above

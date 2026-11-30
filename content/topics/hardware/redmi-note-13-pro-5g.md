@@ -130,6 +130,8 @@ Completed implementation tracked in [[setup-magisk-play-integrity-garnet]]:
 
 Witnessed live via `adb` (2026-10): LineageOS 23.2 / Android 16, security patch `2026-09-01`, Magisk **v31.0** (upgraded from v30.7 post-flash), fingerprint `BP2A.250605.031.A3 / OS3.0.5.0.WNRMIXM`. Later that month: **Tricky Store + public hardware keybox** → `MEETS_DEVICE_INTEGRITY`; Binance/Card Suite/Prex hidden via DenyList; PayPal app still refuses (`s=root`) → browser use. Camera swapped to **Shamim's SGCam 8.5.300** (Aperture as fallback). Details in [[setup-magisk-play-integrity-garnet]].
 
+**2026-10 update**: LineageOS now on Oct-14 nightly (`862414812a`, kernel `5.10.269-gki-g5a95bbe47a3d`) — nightly updates overwrite `boot_b` and erase Magisk root; re-patched each time. GMS relocated into `/product/priv-app/GmsCore` (Play-signed 26.40.32) with RoleHolder privapp whitelist fix so GMS auth (YouTube/Maps sign-in) works; see [[setup-magisk-play-integrity-garnet]].
+
 ## Related
 
 - [[setup-magisk-play-integrity-garnet]]: task tracking Magisk deployment and integrity configuration
