@@ -467,7 +467,7 @@ export async function handleBuild(argv) {
 
   let clientRefresh = () => {}
   if (argv.serve) {
-    const connections = []
+    const connections = new Set()
     clientRefresh = () => connections.forEach((conn) => conn.send("rebuild"))
 
     if (argv.baseDir !== "" && !argv.baseDir.startsWith("/")) {
@@ -585,7 +585,10 @@ export async function handleBuild(argv) {
       throw err
     })
     server.listen(argv.port)
-    const wss = new WebSocketServer({ port: argv.wsPort })
+    const wss =
+      argv.wsPort === argv.port
+        ? new WebSocketServer({ server })
+        : new WebSocketServer({ port: argv.wsPort })
     wss.on("error", (err) => {
       if (err.code === "EADDRINUSE") {
         console.error(
@@ -595,7 +598,10 @@ export async function handleBuild(argv) {
       }
       throw err
     })
-    wss.on("connection", (ws) => connections.push(ws))
+    wss.on("connection", (ws) => {
+      connections.add(ws)
+      ws.on("close", () => connections.delete(ws))
+    })
     console.log(
       styleText(
         "cyan",
@@ -608,16 +614,19 @@ export async function handleBuild(argv) {
   }
 
   if (argv.watch) {
-    const paths = await globby([
-      "**/*.ts",
-      "quartz/cli/*.js",
-      "quartz/static/**/*",
-      "**/*.tsx",
-      "**/*.scss",
-      "package.json",
-      "quartz.config.yaml",
-      "quartz.config.default.yaml",
-    ])
+    const paths = await globby(
+      [
+        "**/*.ts",
+        "quartz/cli/*.js",
+        "quartz/static/**/*",
+        "**/*.tsx",
+        "**/*.scss",
+        "package.json",
+        "quartz.config.yaml",
+        "quartz.config.default.yaml",
+      ],
+      { ignore: ["node_modules/**", ".quartz/**", "public/**", ".quartz-cache/**"] },
+    )
     const extraWatch = process.env.QUARTZ_CONFIG_PATH ? [process.env.QUARTZ_CONFIG_PATH] : []
     chokidar
       .watch([...paths, ...extraWatch], { ignoreInitial: true })

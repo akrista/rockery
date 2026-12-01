@@ -4,7 +4,6 @@ import path from "path"
 import fs from "fs"
 import { PerfTimer } from "./util/perf"
 import { rm, readdir } from "fs/promises"
-import { GlobbyFilterFunction, isGitIgnored } from "globby"
 import { styleText } from "util"
 import { parseMarkdown } from "./processors/parse"
 import { filterContent } from "./processors/filter"
@@ -85,7 +84,7 @@ type ContentMap = Map<
 
 type BuildData = {
   ctx: BuildCtx
-  ignored: GlobbyFilterFunction
+  ignored: (fp: string) => boolean
   mut: Mutex
   contentMap: ContentMap
   changesSinceLastBuild: ChangeRecord
@@ -205,15 +204,13 @@ async function startWatching(
     })
   }
 
-  const gitIgnoredMatcher = await isGitIgnored()
   const buildData: BuildData = {
     ctx,
     mut,
     contentMap,
     ignored: (fp) => {
       const pathStr = toPosixPath(fp.toString())
-      if (pathStr.startsWith(".git/")) return true
-      if (gitIgnoredMatcher(pathStr)) return true
+      if (pathStr.split("/").some((segment) => segment.startsWith("."))) return true
       for (const pattern of cfg.configuration.ignorePatterns) {
         if (minimatch(pathStr, pattern)) {
           return true

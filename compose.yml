@@ -1,10 +1,71 @@
+name: ${STACK_NAME:-rockery}
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+
+x-healthcheck: &default-healthcheck
+  interval: 30s
+  retries: 3
+  timeout: 5s
+
+x-base: &base
+  profiles:
+    - ${SERVICE_PROFILE:-app}
+  logging: *default-logging
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  networks:
+    - proxy
+  healthcheck: *default-healthcheck
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:-proxy}
+    external: true
+
 services:
-  silverbullet:
-    image: ghcr.io/silverbulletmd/silverbullet:v2
-    restart: unless-stopped
+  rockery:
+    <<: *base
+    image: ${ROCKERY_IMAGE:-akrista/rockery:dev}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rockery
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     environment:
-      - SB_USER=admin:admin
+      TZ: ${TZ:-America/Caracas}
+      NODE_ENV: development
     volumes:
-      - ./content:/space
-    ports:
-      - 3000:3000
+      - ./content:/usr/src/app/content
+      - ./quartz:/usr/src/app/quartz
+      - ./quartz.config.yaml:/usr/src/app/quartz.config.yaml:ro
+      - ./quartz.ts:/usr/src/app/quartz.ts:ro
+      - ./.git:/usr/src/app/.git:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2G
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5m

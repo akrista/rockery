@@ -100,7 +100,7 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).
   const js = (value: unknown) => JSON.stringify(String(value)).replace(/</g, "\\u003c")
-  const analytics = cfg.analytics
+  const analytics = ctx.argv.serve ? undefined : cfg.analytics
 
   if (analytics?.provider === "google") {
     componentResources.afterDOMLoaded.push(`
