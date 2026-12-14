@@ -1,7 +1,7 @@
 ---
 title: Workspace Standardization
 date: 2026-08-14
-updated: 2026-11-03
+updated: 2026-11-29
 tags:
   - projects
   - dotfiles
@@ -29,7 +29,7 @@ Success looks like: sitting down at any laptop, reaching any server with the sam
 
 **Mobile devices**
 
-- Redmi Note 13 Pro 5G (`garnet`); Android 16 / LineageOS 23.2, wireless ADB / scrcpy workflow, Termux environment integrated with `.akrista` dotfiles (see [[redmi-note-13-pro-5g]])
+- Redmi Note 13 Pro 5G (`garnet`); Android 17 / LineageOS 24.0, ADB / scrcpy workflow, Termux environment integrated with `.akrista` dotfiles (see [[redmi-note-13-pro-5g]])
 
 ## Goals
 

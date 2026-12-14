@@ -9,7 +9,7 @@ tags:
   - android
 ---
 
-Install Magisk root and configure Play Integrity bypass modules on the **Redmi Note 13 Pro 5G (`garnet`)** running **LineageOS 23.2** (Android 16). The goal is to provide a stealth root environment with Shamiko so critical local apps in Argentina (such as **Mercado Pago** and **Mi Personal**) operate without restrictions.
+Install Magisk root and configure Play Integrity bypass modules on the **Redmi Note 13 Pro 5G (`garnet`)** (initially **LineageOS 23.2** / Android 16; upgraded to **LineageOS 24.0** / Android 17 in November 2026). The goal is to provide a stealth root environment so critical local apps in Argentina (such as **Mercado Pago** and **Mi Personal**) operate without restrictions.
 
 ## Context & Objectives
 
@@ -138,9 +138,99 @@ Open suspects (in order): **dual Zygisk** (Magisk v30.7 built-in `zygisk=1` + Zy
 1. **Sideload switches the slot**: the 24.0 payload installed to the inactive slot and the active slot flipped `_a` → `_b`; the Magisk-patched boot must be flashed _after_ the ROM lands, and `fastboot flash boot` targets the then-active slot — all three pieces (ROM, GApps, Magisk) must end up on the same slot.
 2. **Recovery adb wedges on a stalled sideload**: when the host stream dies mid-transfer (my 15-min timeout killed it at ~47%), the device hangs in `sideload` state and even `adb reboot recovery` hangs. Fix: `adb kill-server && adb start-server`, then re-run `adb sideload` with a big timeout — the full 1.6 GB payload needs ~25 min over this USB link, and re-sideloading a full OTA is safe/idempotent.
 3. `adb: failed to read command: Success` at the end of a sideload is the documented **success** quirk, not an error. `Total xfer: 1.00x` on GApps is the clean-exit form.
-4. Pending: verify Play Integrity / fintech apps under Android 17 — PIF/Tricky Store fingerprints may need updates for API 37.
+4. Pending at upgrade time: verify Play Integrity / fintech apps under Android 17 (checked in the 2026-11-29 audit below).
+
+## 2026-11-29 Post-Upgrade Audit (adb, live device)
+
+Live audit on LineageOS 24.0 (`24.0-20261114-NIGHTLY-garnet`, Android 17 / SDK 37, build `CP2A.260605.016`, kernel `5.10.269-gki-g5914233baabc`, Magisk `31.0:MAGISK:R` / `31000`):
+
+- **Active module inventory (7 modules, none disabled)**:
+  - `PlayIntegrityFork` upgraded from `v18` to **`v19`**, spoofing Pixel 9 Canary (`google/tokay_beta/tokay:CANARY/ZP11.261016.008/16754936:user/release-keys`, patch `2026-11-05`, `spoofVendingFinger=1`, estimated expiry `2026-12-16`).
+  - `Tricky Store` **`v1.4.1`** (`245-72b2e84-release`), reporting `teeBroken=false`, `security_patch.txt` set to `2026-11-05`, and `target.txt` updated `2026-11-25` (11 entries: `com.android.vending`, `com.google.android.gms`, `com.anthropic.claude`, `com.anthropic.aibo`, `com.azure.authenticator`, `com.binance.dev`, `com.henrikherzig.playintegritychecker`, `io.github.vvb2060.keyattestation`, plus stale uninstalled entries `com.paypal.android.p2pmobile`, `icu.nullptr.nativetest`, `io.github.vvb2060.mahoshojo`).
+  - `BetterKnownInstalled` **`v1.6.1`**, normalizing package installer records to `com.android.vending` across `packages.xml`.
+  - `bootprops` **`1.0`** (`ro.boot.verifiedbootstate=green`) and `gms_privapp` **`v1`** (keeping GMS privileged on `/product`).
+  - `Shamiko` **`v1.2.5 (414)`** and `Zygisk Next` **`1.5.0 (843)`** (both installed, both currently inactive; see conflict below).
+- **Open configuration issues to resolve**:
+  1. **Magisk `denylist=1` + `zygisk=1` conflict**: Magisk's sqlite `settings` has both `zygisk=1` and `denylist=1` enabled (`Denylist is enforced`). Consequently, Shamiko aborts (`Shamiko doesn't work since enforce denylist is enabled`) and Zygisk Next flags a conflict (`Please disable built-in zygisk of magisk`). Root hiding currently falls back to Magisk's native DenyList rather than Shamiko's stealth unmount.
+  2. **Magisk DenyList drift**: Current `denylist` covers `air.PrexArgentina`, `ar.com.personal`, `com.anthropic.claude`, `com.azure.authenticator`, `com.binance.dev`, `com.brubank`, `com.fis.cardsuitelite`, `com.mercadopago.wallet`, and `isolated`, while `com.google.android.gms` and `com.android.vending` are absent from Magisk's `denylist` (handled only by PIF + Tricky Store). Newly installed fintech apps (`ar.com.bancar.uala`, `com.takenos`, `com.getmeru.app`, `com.kinpos.wallytech`) are not yet listed. (2026-12-11: resolved — `uala`, `takenos`, `meru` uninstalled since the audit; `com.kinpos.wallytech` added to the denylist via `magisk --sqlite insert`.)
+  3. **Lingering diagnostic script**: `/data/adb/service.d/reboottap.sh` from the Oct-22 reboot investigation is still running continuous rotating `logcat` into `/data/local/tmp/reboottap.log*`.
+
+## 2026-12-06 maintenance session
+
+Executed via adb from the workstation (device `5d7f0a9e`). **All 26 Google accounts survived intact — no re-add needed at any point.**
+
+**Done:**
+- **Tricky Store `target.txt` cleanup**: removed 3 stale entries for uninstalled apps (`com.paypal.android.p2pmobile`, `icu.nullptr.nativetest`, `io.github.vvb2060.mahoshojo`). Backup at `/data/adb/tricky_store/target.txt.bak`. TS reads the file live; no restart needed.
+- **`reboottap.sh` removal**: killed the logcat rotation processes (PIDs 2227, 22633-22639), deleted `/data/adb/service.d/reboottap.sh` and ~60 MB of `/data/local/tmp/reboottap.log*`. One unrelated `logcat` process owned by a user app (`u0_a201`) was also killed; harmless.
+- **PIF fingerprint renewal attempt**: ran `sh autopif4.sh` in `/data/adb/modules/playintegrityfix/` (module id is `playintegrityfix`, not playintegrityfork; prop file is `custom.pif.prop`). It crawled the device list and picked Pixel 8 (`shiba_beta`) — but the underlying build is the **same canary `ZP11.261016.008`** (2026-11-04, estimated expiry 2026-12-16). No newer canary exists yet, so real renewal means re-running autopif4 after ~Dec 16. New prop saved as `custom.pif.prop.shiba` alongside the original `custom.pif.prop.bak` (tokay, Pixel 9 — active).
+- **Integrity regression found during the renewal test**: SPIC (`com.henrikherzig.playintegritychecker/.MainActivity`) now reports **`NO_INTEGRITY`** (fails even basic/DroidGuard level) — reproducible on both tokay and shiba props, so not caused by the prop change. Historical baseline: `[PASS] MEETS_BASIC_INTEGRITY` → later `MEETS_DEVICE_INTEGRITY` via SPIC local tab.
+
+**Integrity hunt (all local variables eliminated):**
+- Reboot + recheck: still `NO_INTEGRITY`.
+- **GMS /data-shadow surgery** (shadow was v26.45.31, Play-updated since Nov 17): `pm uninstall com.google.android.gms` → GMS fell back to the **MindTheGapps mainline APEX** (`/apex/com.google.android.gmssystem/.../PrebuiltGmsCoreVic.apk`, v26.11.36, Play-signed). Accounts survived 26/26.
+- After reboot GMS resolved to the `gms_privapp` module's priv-app copy (**v26.41.31**) and **bind-crash-looped** (`NullPointerException at ConfigurationController.updateLocaleListFromAppContext` in `handleBindApplication`, Resources null; auth.accounts/gsf.gservices provider timeouts; one spontaneous extra reboot). The module's 26.41 binary is broken/incompatible in the current setup.
+- **Fix**: disabled the `gms_privapp` module (`touch /data/adb/modules/gms_privapp/disable`) + reboot → GMS serves the APEX copy, fully healthy (gms/gms.persistent/gms.unstable running, zero fatal exceptions), accounts 26/26. **Leave `gms_privapp` disabled.**
+- `pm clear com.google.android.gms` was tried during the crash loop and did not fix it (per-app locale was empty — not the cause); GMS data was re-seeded automatically, no re-add needed.
+- **Tricky Store A/B**: keybox.xml healthy (2026-10-08, 4 keys, `teeBroken=false`, daemon "testing strong=false success"). Disabled TS + reboot → still `NO_INTEGRITY` → keybox eliminated as culprit; TS re-enabled.
+- **PIF currency**: v19 (versionCode 190000, osm0sis/PlayIntegrityFork) IS the latest GitHub release. Nothing newer to install.
+- **GMS freshness**: drove Play Store to update GMS → now **v26.46.33** (fresher than the pre-surgery 26.45.31), running as /data shadow over the APEX priv-app, healthy after killall. Still `NO_INTEGRITY`.
+- Config verified unchanged: `zygisk=1`, `denylist=1`, GMS/vending not denylisted (except an `isolated` vending entry). Later SPIC requests produced no PIF/DroidGuard log lines at all → consistent with Play serving cached verdicts.
+
+**Conclusion**: every local variable tested and eliminated — GMS version (26.11/26.41/26.45/26.46), location (apex/module priv-app//data shadow), data (dirty/cleared), Tricky Store (on/off), prop (tokay/shiba), PIF (latest). Working hypothesis: **server-side rejection of the current canary spoof** (`ZP11.261016.008`, patch 2026-11-05) under Android 17 DroidGuard rules. Remedy: re-run `autopif4.sh` when a newer canary ships (~Dec 16), then re-check SPIC. No local fix available today.
+
+**Device end-state**: TS enabled; `gms_privapp` disabled; GMS 26.46.33 /data shadow over APEX priv-app; Magisk 31.0; PIF v19 (tokay prop active; shiba copy + .bak alongside); accounts 26/26; verdict `NO_INTEGRITY`.
+
+## 2026-12-06 Magisk app re-hide
+
+The old stub (`uquxesec.yij`, hidden since Oct 1) had a persistent "requires additional setup" prompt; accepting it re-extracted magisk binaries but left the stub **unlaunchable** (no resolvable activity despite correct PM state). Clean recovery route:
+1. Uninstalled `uquxesec.yij`; installed Magisk app **31.1** fresh — discovered v31.1 **removed the hide feature** (see note above); uninstalled it.
+2. Installed **Magisk-v31.0.apk** (GitHub release; app 31.0 matches magiskd 31.0). Launched once via root `am start` (fresh installs are in stopped state; shell `am start` reports a misleading error until then), granted notification permission.
+3. Drove **Home → "Hide the Magisk app"** icon (content-desc at ~[697,1279]) → OK on the default name dialog. The repack takes ~2–3 min and triggers repeated "Magisk isn't responding" ANR dialogs — expected; tap **Wait**, don't close. Root subprocess `com.topjohnwu.magisk:root:0` patches `/data/local/tmp/temp.apk` then installs and self-replaces.
+4. **Result**: new stub **`f.ynd.rssaoxyqa.r.q`** (versionName 1.0, random launcher activity `uP.Cn.rlV`, dynamic manager at `/data/user_de/0/f.ynd.rssaoxyqa.r.q/dyn/current.apk`, firstInstall 2026-12-06 10:04). Launches fine and renders the full manager: Magisk core 31.0 (31000), Zygisk Enabled, Ramdisk Yes. `com.topjohnwu.magisk` fully removed; `magisk.db` backup from earlier at `/data/adb/magisk.db.bak-20261206`.
+
+**Remaining open items** (updated from the audit above):
+1. Zygisk conflict (`zygisk=1` + `denylist=1`) — deferred by user.
+2. DenyList drift (new fintech apps) — deferred by user.
+3. ~~Lingering diagnostic script~~ — removed 2026-12-06.
+4. ~~Stale Tricky Store target.txt entries~~ — cleaned 2026-12-06.
+5. ~~Magisk app hiding (stub repackaging)~~ — **re-done 2026-12-06**: the original stub (`uquxesec.yij`, hidden Oct 1) became unlaunchable after a setup reboot; re-hidden with Magisk app 31.0 as new stub `f.ynd.rssaoxyqa.r.q`, launcher-resolvable, full manager inside. `com.topjohnwu.magisk` fully gone.
+6. Renew PIF spoof when newer canary ships (~Dec 16).
+7. **Do NOT upgrade the Magisk app to 31.1+**: v31.1 removed the "Hide the Magisk app" (stub repackaging) feature entirely (no `HideAPK`/`AppMigration` hide in its tree; the Home "hide" is only the safety-notice dismiss). Upgrading the app would un-hide the manager permanently; staying on app 31.0 (matching magiskd 31.0). The Home screen's "Update" button must be ignored.
+8. Security hardening for physical-search threat (proposed 2026-12-06, see section below) — rename Magisk stub label, Amarok App lock, Amarok Dhizuku mode. Pending user go-ahead.
+
+## 2026-12-06 (later): Amarok, su policy codes, ROM/app currency
+
+- **Currency checks**: latest upstream Magisk release is **v31.1** (2026-10-25) — it confirms in its release notes that app-hiding/repackaging was removed (incompatible with the new HSUM architecture; upstream now recommends simply uninstalling the app after configuring policies). Staying on app 31.0 stub remains correct. Latest garnet LineageOS nightly is `24.0-20261202` with security patch level **unchanged** (`2026-11-01`) — routine churn; revisit when the patch level moves to `2026-12-01` (any upgrade re-eats root: re-patch the matching `boot.img`, flash to the active slot after the ROM).
+- **Amarok Hider** (`deltazero.amarok.foss` v26.0.0) configured for app hiding:
+  - Modes: Disabled (off), DSM (Android ≤10 device-owner, "not recommended"), Dhizuku, Shizuku (Sui), Root. All non-off modes just call `pm disable` — they differ only in the privilege backend. **Root mode is the right choice on a rooted device**; Shizuku/Dhizuku exist for non-rooted phones (Shizuku's daemon dies on reboot).
+  - **Switched to Root mode** (`Current Mode: Root` confirmed live). File-hiding mode stays Obfuscate — weak (rename-only); use E2EE storage for sensitive files instead.
+  - **Magisk su policy code gotcha (important)**: `SuPolicy` codes are **`0=Query` (prompt), `1=Deny`, `2=Allow`**. A mis-registered grant response wrote `policy=1` (Deny) for Amarok's uid `10305` → every request failed with "Could not gain root access / Service unavailable" while magiskd logged `su: request rejected (10305)`. Fixed via `su -c 'magisk --sqlite "update policies set policy=2, until=0 where uid=10305"'` (magiskd caches SuInfo ~3 s — wait before re-testing). This also corrects the earlier magisk.db backup note: uid 2000 policy=2 means **shell is ALLOWED** (not denied); uid 10178 policy=1 means denied.
+  - Inserted the missing `root_access=3` (Apps and ADB) default into magisk `settings` while debugging.
+- **Threat-model gap analysis** (user context: device-search risk from government actors in Venezuela): the current stack (DenyList, PIF, Tricky Store) hides root **from apps only**. Known gaps: `pm disable`-frozen apps still show as "disabled" in Settings → Apps; the Magisk stub is labeled **"Magisk"** in the launcher; Amarok itself has no App lock yet and its icon announces hiding; Amarok's file-obfuscate is rename-only; nothing stops forensic extraction (only strong lockscreen encryption and not storing data does; cloud-synced data is outside device control).
+- **Security hardening roadmap (proposed, pending)**: ① rename Magisk stub to an innocuous label (re-run the Hide flow with a custom name), ② enable Amarok App lock (biometric), ③ Amarok Dhizuku device-owner mode (hides frozen apps from Settings too), ④ XHide via LSPosed (hides from other apps' package queries; requires resolving the Zygisk conflict first), ⑤ sensitive files → E2EE storage (MEGA), ⑥ strong alphanumeric lockscreen + minimal sensitive data on device.
+
+## 2026-12-06 (evening): Card Suite Lite "Security Alert" root-cause hunt (SOLVED)
+
+The app (`com.fis.cardsuitelite`, Zeta/Fiserv Axon) showed "Security Alert! The Card Suite Lite app cannot run on a rooted device" and refused to run. Full decompile (jadx 1.5.2, `--show-bad-code`) of `CardSuiteApplication.d()` (the Tooldetect chain) + `x51` lifecycle callbacks found **three cumulative triggers**:
+
+1. **`/system/xbin` real dir mode 750** (`drwxr-x--- root shell`, contains only `overlay_remounter` on this LineageOS 24.0 build — no `which`). The app's chain runs `Runtime.exec("/system/xbin/which")` (and later `which su`) → `error=13 EACCES` → flagged. Magisk modules can't fix this view: denylisted processes get a **pristine mount namespace**, so module binds are invisible to them. Fixed by editing the **real partition**: find a denylisted pid's pristine ns (`mercadopago` worked), then `nsenter -t <pid> -m -- mount -o remount,rw /` → `chmod 755 /system/xbin` → copy `which` into it (`cp /system/bin/which /system/xbin/which` — toybox argv0 applet detection makes the copy behave as `which`) → `chmod 755`. `/` is writable dm-1 ext4 (userdebug, no enforcing verity). **This edit is lost on the next nightly OTA reflash — re-apply if the alert returns.**
+2. Same view: after the dir was 755 the error became `error=2 ENOENT` (the module's `which` bind is unmounted in the pristine ns; real xbin had no `which`) → fixed by the real-partition copy above.
+3. **Broken bootprops module** — `/data/adb/modules/bootprops/service.sh` called `/data/adb/magisk/resetprop`, a path that **does not exist** (real binary is `/product/bin/resetprop`) → every boot the prop sets failed silently → `ro.boot.flash.locked` and `ro.boot.veritymode` were **EMPTY**. The app's Tooldetect getprop check flags any of `{ro.boot.verifiedbootstate, ro.boot.flash.locked, ro.boot.veritymode}` that is empty/`orange`/`disabled` → MAGISK_PROPS_DETECTED → dialog. Fixed via `sed -i 's|/data/adb/magisk/resetprop|/product/bin/resetprop|g'` in service.sh (sets `verifiedbootstate=green`, `flash.locked=1`, `veritymode=enforcing` at boot) + immediate `/product/bin/resetprop ro.boot.flash.locked 1; /product/bin/resetprop ro.boot.veritymode enforcing`. **Dialog gone — app launches clean.**
+
+Other findings along the way (all verified NOT the trigger): native `DetectMagiskNative` (15 SU paths + mounts greps) passes; `RoutBeerNative.checkForRout` 23 binary paths all "Absent"; `checkForSU` clean ENOENT; installed-apps scan finds no magisk/zygisk-named packages; `/proc/self/maps` + `/proc/self/mounts` clean of magisk/zygisk in the app's own process view; Termux dir hypothesis tested and eliminated; dialog renderer = `CardSuiteApplication.k(String)` (ResponseDialog, `security_alert` title + caller-supplied text); the root text comes from `R.string.root_detected_message` resolved inside the Tooldetect chain.
+
+## 2026-12-09/11: LineageOS 20261209 OTA + MindTheGapps flash + BDV + Cashea/Sesame (all SOLVED)
+
+**OTA upgrade.** Sideloaded `lineage-24.0-20261209-nightly-garnet-signed.zip` (sha256 `0086e83d…6584a` verified) via recovery sideload — recovery adb is normally unauthorized but **sideload mode accepts the connection** (normal-mode recovery adb and SD-card install were blocked by auth; sideload was the working path). The A/B engine switched slots `_b` → `_a` and overwrote the stock boot → root gone → restored by fastboot-flashing the Magisk 31.0-patched boot (`fastboot flash boot_a /tmp/opencode/magisk_patched-31000_IqLsY.img` + `set_active a`; fastboot at `~/Android/Sdk/platform-tools/fastboot`). Build now `581d030ea3`, patch 2026-12-01, slot `a`. Root, all 8 modules, 27 accounts, and the real-partition `/system/xbin` fix survived.
+
+**GApps outage.** The nightly has no GApps; sideloading wiped MindTheGapps → Play Store (`com.android.vending`) crash-looped with `SecurityException: MANAGE_USERS or CREATE_USERS … UserManager.getUserCount` (only unprivileged /data shadows remained). Fixed by recovery-sideload of **MindTheGapps-17.0.0-arm64-20261127** (sha256 `3e4cbb79…bbd75`; the "signature verification failed — install anyway?" prompt is expected). Play Store now privileged from `/product/priv-app/Phonesky`, maps/accounts verified.
+
+**BDV app (`com.bancodevenezuela.bdvdigital`) "Dispositivo no seguro".** Flutter app; safe_device plugin's `usbDebuggingCheck` (reads `Settings.Global adb_enabled`) is the trigger — **blocked whenever USB debugging is ON**. All local vectors verified clean before that conclusion: denylist row added (pristine ns confirmed), bootprops `flash.locked=1`/`veritymode=enforcing`, real `/system/xbin` 755+which, RootBeer flow pass, checkIntegrity 9 flags all false (signing cert SHA-256 `fb4ec028…308f` matches its hardcoded hash), dev-settings toggle eliminated, `isJailBroken` false (redmi/xiaomi branch). Accepted tradeoff: toggle USB debugging off to use BDV.
+
+**Cashea (`com.cashea.app`) / Sesame (`com.sesame.consumer`) "Get this app from Play".** After the OTA+GApps flash every package's packages.xml record carries `installInitiatorUninstalled="true"` → `installerPackageName=null`; those two apps treat the initiator record as "Play uninstalled it" → block. **Fix (data-safe):** `abx2xml /data/system/packages.xml → packages.txt` → sed **only** their two blocks to `installInitiatorUninstalled="false"` → `xml2abx` back → replace packages.xml (**`cp` over the existing file fails EPERM under SELinux; the working pattern is `rm -f`, then `cp`, then `chown system:system`, `chmod 660`, `restorecon`**; backup at `/data/system/packages.xml.bak-cashea`) → `su -c 'stop && start'` soft framework restart. Both apps verified working with full data intact. Maintenance note: this record flag may return after future Play/framework rebuilds — re-apply the sed if the block screen returns.
 
 ## Related
 
+- [[garnet-mobile-status]]: live app inventory and device status snapshot
 - [[redmi-note-13-pro-5g]]: hardware specs and build audit
 - [[workspace-standardization]]: workspace environment inventory

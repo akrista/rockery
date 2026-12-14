@@ -13,75 +13,82 @@ Live inventory of the **Redmi Note 13 Pro 5G ([[redmi-note-13-pro-5g|garnet]])**
 
 ## Phone Status
 
-Snapshot taken **2026-11-15** via `dumpsys` / `getprop` (right after the LineageOS 24.0 upgrade; previous snapshot 2026-10-12).
+Snapshot taken **2026-11-29** via `dumpsys` / `getprop` (previous snapshots 2026-11-15 and 2026-10-12); quick adb re-check **2026-12-06** — details of that session in [[setup-magisk-play-integrity-garnet]].
 
-| Property       | Value                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------- |
-| OS             | LineageOS 24.0 (Android 17), patch `2026-11-01`, build `d5a6ba7b05` (20261114 nightly) |
-| Active slot    | `_b` (sideload switched it from `_a`; ROM + GApps + Magisk all on `_b`)                |
-| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                 |
-| Battery        | 71 %, discharging                                                                      |
-| Battery health | 4.903 / 5.100 mAh design → **~96 %**                                                   |
-| Storage        | 163 GB used / 462 GB total (36 %)                                                      |
-| Uptime         | 6 m (post-upgrade first boot)                                                          |
-| Root           | Magisk 31.0 + Shamiko (see [[setup-magisk-play-integrity-garnet]])                     |
-| Remote access  | ADB over USB (`5d7f0a9e`) and Wi-Fi (`192.168.0.16:5555`)                              |
+| Property       | Value                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| OS             | LineageOS 24.0 (Android 17, SDK 37), patch `2026-11-01`, build `CP2A.260605.016` / `d5a6ba7b05` (20261114 nightly)         |
+| Kernel         | Linux `5.10.269-gki-g5914233baabc` (`aarch64`)                                                                             |
+| Active slot    | `_b` (ROM + MindTheGapps 17.0.0 + Magisk all on `_b`)                                                                      |
+| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                                                     |
+| Battery        | 100 %, full on AC                                                                                                          |
+| Battery health | 4,848 / 5,100 mAh charge counter (**95.1 %**, 2026-12-06)                                                              |
+| Storage        | 164 GB used / 462 GB total (36 %)                                                                                          |
+| Uptime         | 23 h 28 m                                                                                                                  |
+| Root           | Magisk 31.0 (`31000`, native DenyList enforced) + PIF v19 + Tricky Store v1.4.1 + BKI v1.6.1; Shamiko/Zygisk Next inactive; app hidden as stub `f.ynd.rssaoxyqa.r.q` (launcher label still "Magisk" — rename pending) |
+| Remote access  | ADB over USB (`5d7f0a9e`); LAN Wi-Fi `192.168.0.16` (`adb_wifi_enabled=0`)                                                 |
 
 ## Mobile Lines
 
 | Slot | Carrier                         | Status                  | Notes                                                     |
 | ---- | ------------------------------- | ----------------------- | --------------------------------------------------------- |
 | 1    | **Personal** (AR, PLMN `72234`) | Registered, LTE + IWLAN | Voice/SMS home network, data over Wi-Fi calling preferred |
-| 2    | —                               | `NOT_READY` / empty     | No line installed                                         |
+| 2    | Empty                           | `NOT_READY`             | No line installed                                         |
 
-- Cell signal (RSRP −92 dBm, level 4 of 5) — good indoor reception.
+- Cell signal (LTE Band 7, 20 MHz, RSRP -100 dBm, RSSI -67 dBm, level 3 of 5) indoor reception.
 - Number not exposed via `gsm.sim.msisdn` (carrier doesn't publish it to the OS).
 
 ## Installed Apps
 
-175 third-party packages as of 2026-10-12. Grouped by purpose; package id kept for adb references. Descriptions marked **(?)** were inferred from the package id.
+234 third-party packages as of 2026-11-29 (up from 175 on 2026-10-12). Grouped by purpose; package id kept for adb references. Descriptions marked **(?)** were inferred from the package id.
 
 ### Termux / device tooling
 
-| App / Package                                                      | Description                                            |
-| ------------------------------------------------------------------ | ------------------------------------------------------ |
-| Termux · `com.termux`                                              | Linux terminal environment, the automation backbone    |
-| Termux:API · `com.termux.api`                                      | Bridge between Termux and Android APIs                 |
-| Termux:Boot · `com.termux.boot`                                    | Run scripts at device boot                             |
-| Termux:Widget · `com.termux.widget`                                | Shortcuts to Termux scripts on launcher                |
-| Termux:Tasker · `com.termux.tasker`                                | Run Termux scripts from Tasker                         |
-| Termux:Window · `com.termux.window`                                | Floating terminal window                               |
-| TermuxHub · `com.maazm7d.termuxhub`                                | Termux script manager                                  |
-| PuppyGit Pro · `com.catpuppyapp.puppygit.play.pro`                 | Git client for Termux/Android                          |
-| PlainApp · `com.ismartcoding.plain`                                | Web-based file/device manager                          |
-| Material Files · `me.zhanghai.android.files`                       | Open-source file manager                               |
-| Shizuku · `moe.shizuku.privileged.api`                             | Privileged API access without root                     |
-| Dhizuku · `com.rosan.dhizuku`                                      | Delegates device-owner privileges to other apps        |
-| Aves · `deckers.thibault.aves`                                     | Gallery app with strong metadata support               |
-| Hail · `com.aistra.hail`                                           | App hider / freezer                                    |
-| APK Extractor · `axp.tool.apkextractor`                            | Export installed APKs                                  |
-| Aurora Store · `com.aurora.store`                                  | FOSS Play Store client                                 |
-| Droid-ify · `com.looker.droidify`                                  | F-Droid client                                         |
-| F-Droid · `org.fdroid.fdroid`                                      | F-Droid catalog                                        |
-| Project Toolbox (?) · `com.wstxda.toolkit`                         | Multi-tool utilities                                   |
-| PDF Reader+ · `com.foobnix.pro.pdf.reader`                         | PDF reader                                             |
-| MJ PDF · `com.gitlab.mudlej.MjPdfReader`                           | Lightweight PDF reader (Moon+ based?)                  |
-| Kde Connect · `org.kde.kdeconnect_tp`                              | Phone ↔ desktop sync                                   |
-| LocalSend · `org.localsend.localsend_app`                          | LAN file transfer                                      |
-| RustDesk · `com.carriez.flutter_hbb`                               | Remote desktop                                         |
-| Syncplay · `com.yuroyami.syncplay`                                 | Synchronized media watching                            |
-| SD Maid SE · `eu.darken.sdmse`                                     | Storage cleaner                                        |
-| Amarok (FOSS) · `deltazero.amarok.foss`                            | Hider for privacy apps                                 |
-| ProofMode · `org.witness.proofmode`                                | Cryptographic media attestation                        |
-| Key Attestation · `io.github.vvb2060.keyattestation`               | Hardware key attestation check                         |
-| Play Integrity Checker · `com.henrikherzig.playintegritychecker`   | Verifies Integrity verdict status                      |
-| Network Scanner (?) · `com.victorb.androidnetworkscanner`          | LAN device scanner                                     |
-| Ning · `de.csicar.ning`                                            | Port/network scanner                                   |
-| WiFi Analyzer · `com.vrem.wifianalyzer`                            | Wi-Fi spectrum analyzer                                |
-| NFC Tools / NFC Tasks · `com.wakdev.wdnfc` / `com.wakdev.nfctasks` | NFC tag reading and automation                         |
-| Rose/App (?) · `com.roxum`                                         | Roxum utility (?)                                      |
-| unknown · `uquxesec.yij`, `dev.daily`                              | Sideloaded, unidentified — audit and clean             |
-| WebAPKs · `org.chromium.webapk.*` (3×)                             | PWAs auto-generated by Chrome, safe to ignore in lists |
+| App / Package                                                        | Description                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------ |
+| Termux · `com.termux`                                                | Linux terminal environment, the automation backbone    |
+| Termux:API · `com.termux.api`                                        | Bridge between Termux and Android APIs                 |
+| Termux:Boot · `com.termux.boot`                                      | Run scripts at device boot                             |
+| Termux:Widget · `com.termux.widget`                                  | Shortcuts to Termux scripts on launcher                |
+| Termux:Tasker · `com.termux.tasker`                                  | Run Termux scripts from Tasker                         |
+| Termux:Window · `com.termux.window`                                  | Floating terminal window                               |
+| TermuxHub · `com.maazm7d.termuxhub`                                  | Termux script manager                                  |
+| PuppyGit Pro · `com.catpuppyapp.puppygit.play.pro`                   | Git client for Termux/Android                          |
+| PlainApp · `com.ismartcoding.plain`                                  | Web-based file/device manager                          |
+| Material Files · `me.zhanghai.android.files`                         | Open-source file manager                               |
+| Shizuku · `moe.shizuku.privileged.api`                               | Privileged API access without root                     |
+| Dhizuku · `com.rosan.dhizuku`                                        | Delegates device-owner privileges to other apps        |
+| Aves · `deckers.thibault.aves`                                       | Gallery app with strong metadata support               |
+| Hail · `com.aistra.hail`                                             | App hider / freezer                                    |
+| APK Extractor · `axp.tool.apkextractor`                              | Export installed APKs                                  |
+| Aurora Store · `com.aurora.store`                                    | FOSS Play Store client                                 |
+| Droid-ify · `com.looker.droidify`                                    | F-Droid client                                         |
+| F-Droid · `org.fdroid.fdroid`                                        | F-Droid catalog                                        |
+| Project Toolbox (?) · `com.wstxda.toolkit`                           | Multi-tool utilities                                   |
+| PDF Reader+ · `com.foobnix.pro.pdf.reader`                           | PDF reader                                             |
+| MJ PDF · `com.gitlab.mudlej.MjPdfReader`                             | Lightweight PDF reader (Moon+ based?)                  |
+| Kde Connect · `org.kde.kdeconnect_tp`                                | Phone ↔ desktop sync                                   |
+| LocalSend · `org.localsend.localsend_app`                            | LAN file transfer                                      |
+| Syncthing-Fork · `com.github.catfriend1.syncthingfork`               | Continuous P2P folder sync (`content/private`)         |
+| RustDesk · `com.carriez.flutter_hbb`                                 | Remote desktop                                         |
+| AnyDesk · `com.anydesk.anydeskandroid` / `com.anydesk.adcontrol.ad1` | Remote desktop and input control plugin                |
+| Kvaesitso · `de.mm20.launcher2.release`                              | Search-focused FOSS launcher                           |
+| Markor · `net.gsantner.markor`                                       | Markdown and plain-text editor                         |
+| FFShare · `com.caydey.ffshare`                                       | Compress media via FFmpeg before sharing               |
+| DigiPaws · `nethical.digipaws`                                       | FOSS screen-time and focus blocker                     |
+| Syncplay · `com.yuroyami.syncplay`                                   | Synchronized media watching                            |
+| SD Maid SE · `eu.darken.sdmse`                                       | Storage cleaner                                        |
+| Amarok (FOSS) · `deltazero.amarok.foss`                              | Hider for privacy apps                                 |
+| ProofMode · `org.witness.proofmode`                                  | Cryptographic media attestation                        |
+| Key Attestation · `io.github.vvb2060.keyattestation`                 | Hardware key attestation check                         |
+| Play Integrity Checker · `com.henrikherzig.playintegritychecker`     | Verifies Integrity verdict status                      |
+| Network Scanner (?) · `com.victorb.androidnetworkscanner`            | LAN device scanner                                     |
+| Ning · `de.csicar.ning`                                              | Port/network scanner                                   |
+| WiFi Analyzer · `com.vrem.wifianalyzer`                              | Wi-Fi spectrum analyzer                                |
+| NFC Tools / NFC Tasks · `com.wakdev.wdnfc` / `com.wakdev.nfctasks`   | NFC tag reading and automation                         |
+| Rose/App (?) · `com.roxum`                                           | Roxum utility (?)                                      |
+| unknown · `uquxesec.yij`, `dev.daily`                                | Sideloaded, unidentified; audit and clean              |
+| WebAPKs · `org.chromium.webapk.*` (3×)                               | PWAs auto-generated by Chrome, safe to ignore in lists |
 
 ### Communication
 
@@ -99,7 +106,7 @@ Snapshot taken **2026-11-15** via `dumpsys` / `getprop` (right after the Lineage
 | Snapchat · `com.snapchat.android`                      | Ephemeral social               |
 | Briar · `org.briarproject.briar.android`               | Peer-to-peer offline messaging |
 | Google Messages · `com.google.android.apps.messaging`  | SMS/RCS fallback               |
-| Bitsie (?) · `app.coreply.coreplyapp`                  | Coreply AI reply assistant (?) |
+| Bitsie (?) · `app.coreply.coreplyapp`                  | Coreply AI reply suggester (v3): Gemini 3.8 Flash drafts next-message suggestions from on-screen text in enabled messaging apps (WhatsApp, WA Business, Telegram, Instagram, LINE, Messenger, Snapchat, Google Messages); accessibility-service based; verified working end-to-end 2026-12 |
 | Jomi (?) · `llc.app.jomi.jomi`                         | Unknown / sideloaded           |
 | Meet (Duo) · `com.google.android.apps.tachyon`         | Video calls                    |
 | Gmail · `com.google.android.gm`                        | Email                          |
@@ -110,82 +117,107 @@ Snapshot taken **2026-11-15** via `dumpsys` / `getprop` (right after the Lineage
 | RTranslator · `nie.translator.rtranslator`             | FOSS offline translation       |
 | Microsoft Teams · `com.microsoft.teams`                | Work meetings                  |
 | Zoom · `us.zoom.videomeetings`                         | Video conferencing             |
+| Jitsi Meet · `org.jitsi.meet`                          | FOSS video conferencing        |
 
 ### Social / content
 
-| App / Package                                           | Description                                        |
-| ------------------------------------------------------- | -------------------------------------------------- |
-| Instagram · `com.instagram.android`                     | Social                                             |
-| Threads · `com.instagram.barcelona`                     | Text-based Meta network                            |
-| Facebook · `com.facebook.katana`                        | Social                                             |
-| TikTok · `com.zhiliaoapp.musically`                     | Short video                                        |
-| Reddit · `com.reddit.frontpage`                         | Forums                                             |
-| X (Twitter) · `com.twitter.android`                     | Microblogging                                      |
-| Grok · `ai.x.grok`                                      | X's AI assistant                                   |
-| LinkedIn · `com.linkedin.android`                       | Professional network                               |
-| Snapchat · (above)                                      | —                                                  |
-| Medium · `com.medium.reader`                            | Long-form articles                                 |
-| Wikipedia · `org.wikipedia`                             | Offline-friendly encyclopedia                      |
-| Twitch · `tv.twitch.android.app`                        | Live streaming                                     |
-| YouTube · `com.google.android.youtube`                  | Video                                              |
-| YouTube Music · `com.google.android.apps.youtube.music` | Music                                              |
-| Google Photos · `com.google.android.apps.photos`        | Photo library                                      |
-| Shazam · `com.shazam.android`                           | Music recognition                                  |
-| FUTO PlatformPlayer · `com.futo.platformplayer`         | Self-hosted video/podcast player                   |
-| FreeTube-type (?) · `dev.twilitrealm.dusk`              | Unknown / sideloaded                               |
-| Gemini · `com.google.android.apps.bard`                 | Google AI assistant                                |
-| Claude · `com.anthropic.claude`                         | AI assistant                                       |
-| Luma · `com.luma.mobile` / `com.luma.studio`            | AI video generation                                |
-| Clarity (?) · `com.microsoft.clarity`                   | Analytics SDK — likely unused, candidate to remove |
+| App / Package                                                 | Description                                       |
+| ------------------------------------------------------------- | ------------------------------------------------- |
+| Instagram · `com.instagram.android`                           | Social                                            |
+| Threads · `com.instagram.barcelona`                           | Text-based Meta network                           |
+| Facebook · `com.facebook.katana`                              | Social                                            |
+| TikTok · `com.zhiliaoapp.musically`                           | Short video                                       |
+| Reddit · `com.reddit.frontpage`                               | Forums                                            |
+| X (Twitter) · `com.twitter.android`                           | Microblogging                                     |
+| Grok · `ai.x.grok`                                            | X's AI assistant                                  |
+| Grok Companion · `ai.x.grok.bot`                              | xAI companion bot                                 |
+| LinkedIn · `com.linkedin.android`                             | Professional network                              |
+| Medium · `com.medium.reader`                                  | Long-form articles                                |
+| Wikipedia · `org.wikipedia`                                   | Offline-friendly encyclopedia                     |
+| Duolingo · `com.duolingo`                                     | Language learning                                 |
+| Twitch · `tv.twitch.android.app`                              | Live streaming                                    |
+| YouTube · `com.google.android.youtube`                        | Video                                             |
+| YouTube Music · `com.google.android.apps.youtube.music`       | Music                                             |
+| Google TV · `com.google.android.videos`                       | Movies and TV library                             |
+| Google Photos · `com.google.android.apps.photos`              | Photo library                                     |
+| Google One · `com.google.android.apps.subscriptions.red`      | Cloud storage subscription manager                |
+| Shazam · `com.shazam.android`                                 | Music recognition                                 |
+| FUTO PlatformPlayer · `com.futo.platformplayer`               | Self-hosted video/podcast player                  |
+| FUTO Harbor (?) · `org.futo.harbor_flutter`                   | FUTO ecosystem companion (?)                      |
+| FreeTube-type (?) · `dev.twilitrealm.dusk`                    | Unknown / sideloaded                              |
+| Gemini · `com.google.android.apps.bard`                       | Google AI assistant                               |
+| NotebookLM · `com.google.android.apps.labs.language.tailwind` | Google AI research notebook                       |
+| Google Whisk · `com.google.android.apps.labs.whisk`           | Google Labs image remix tool                      |
+| Claude · `com.anthropic.claude`                               | AI assistant                                      |
+| Claude Aibo · `com.anthropic.aibo`                            | Anthropic mobile companion                        |
+| DeepSeek · `com.deepseek.chat`                                | AI assistant                                      |
+| Luma · `com.luma.mobile`                                      | AI video generation                               |
+| Clarity (?) · `com.microsoft.clarity`                         | Analytics SDK; likely unused, candidate to remove |
 
 ### Banking / payments (VE + AR)
 
 > Low-privilege list because of Play Integrity bypass (see [[setup-magisk-play-integrity-garnet]]).
 
-| App / Package                                          | Description                              |
-| ------------------------------------------------------ | ---------------------------------------- |
-| Mercado Pago · `com.mercadopago.wallet`                | AR/VE payments — needs Integrity passing |
-| Banco de Venezuela · `com.bancodevenezuela.bdvdigital` | VE banking                               |
-| Banesco · `com.banesco.samfbancamovilunificada`        | VE banking                               |
-| Mercantil Banco · `com.mercantilbanco.mercantilmovil`  | VE banking                               |
-| Mercantil Seguros · `com.mercantilseguros.client`      | VE insurance                             |
-| Bancaribe · `com.bancaribe.compraacuotas`              | VE banking                               |
-| Bancamiga · `com.bancamiga`                            | VE banking                               |
-| Banplus Pay · `com.asociadosgerenciales.banpluspay`    | VE payments                              |
-| Applemon Cash (?) · `com.applemoncash`                 | VE cash app                              |
-| Kontigo · `com.kontigo.lat`                            | USD remittances                          |
-| Zinli · `com.zinli.app`                                | VE digital wallet                        |
-| FinityPay (?) · `com.finitypay`                        | VE payments                              |
-| Facebank (?) · `com.facebank2.mobile`                  | VE finance                               |
-| Binance · `com.binance.dev` — crypto exchange          |
-| MetaMask · `io.metamask`                               | Crypto wallet                            |
-| Uphold · `com.uphold.wallet`                           | Multi-asset wallet                       |
-| Google Wallet · `com.google.android.apps.walletnfcrel` | NFC payments                             |
+| App / Package                                          | Description                       |
+| ------------------------------------------------------ | --------------------------------- |
+| Mercado Pago · `com.mercadopago.wallet`                | AR/VE payments; needs root hiding |
+| Brubank · `com.brubank`                                | AR digital bank                   |
+| Uala · `ar.com.bancar.uala`                            | AR fintech wallet                 |
+| Takenos · `com.takenos`                                | Cross-border USD/ARS wallet       |
+| Meru · `com.getmeru.app`                               | USD account and remittances       |
+| Banco de Venezuela · `com.bancodevenezuela.bdvdigital` | VE banking                        |
+| Banesco · `com.banesco.samfbancamovilunificada`        | VE banking                        |
+| Mercantil Banco · `com.mercantilbanco.mercantilmovil`  | VE banking                        |
+| Mercantil Seguros · `com.mercantilseguros.client`      | VE insurance                      |
+| Bancaribe · `com.bancaribe.compraacuotas`              | VE banking                        |
+| Bancamiga · `com.bancamiga`                            | VE banking                        |
+| Banplus Pay · `com.asociadosgerenciales.banpluspay`    | VE payments                       |
+| Cashea · `com.cashea.app`                              | VE buy-now-pay-later              |
+| Ubii App · `ubii.ubiipagos.com.ubiiapp`                | VE mobile payments                |
+| WallyTech · `com.kinpos.wallytech`                     | USD prepaid wallet                |
+| Todoticket Movil · `com.mobileTTK.app`                 | VE employee benefit cards         |
+| Applemon Cash (?) · `com.applemoncash`                 | VE cash app                       |
+| Kontigo · `com.kontigo.lat`                            | USD remittances                   |
+| Zinli · `com.zinli.app`                                | VE digital wallet                 |
+| FinityPay (?) · `com.finitypay`                        | VE payments                       |
+| Facebank (?) · `com.facebank2.mobile`                  | US/VE international banking       |
+| Card Suite Lite · `com.fis.cardsuitelite`              | Card controls for Facebank        |
+| Binance · `com.binance.dev`                            | Crypto exchange                   |
+| MetaMask · `io.metamask`                               | Crypto wallet                     |
+| Uphold · `com.uphold.wallet`                           | Multi-asset wallet                |
+| Google Wallet · `com.google.android.apps.walletnfcrel` | NFC payments                      |
 
 ### Shopping / food / mobility (AR/VE)
 
-| App / Package                                           | Description         |
-| ------------------------------------------------------- | ------------------- |
-| Mercado Libre · `com.mercadolibre`                      | Marketplace         |
-| Coto · `com.coto.cotodigital` / `com.coto.superapp`     | AR supermarket      |
-| Supermercados Día · `ar.com.supermercadosdia.customers` | AR supermarket      |
-| Carrefour · `ar.com.carrefourargentina.app`             | AR supermarket      |
-| Bandana (?) · `com.bandana.bandana`                     | AR shopping app     |
-| Farmatodo · `com.farmatodo.app.ve`                      | VE pharmacy         |
-| PedidosYa · `com.pedidosya`                             | Food delivery       |
-| Yummy Customer · `com.yummy.customer`                   | AR food delivery    |
-| Uber · `com.ubercab`                                    | Mobility            |
-| Cabify · `com.cabify.rider`                             | Mobility            |
-| Personal · `ar.com.personal` / `com.orange.miorange`    | Carrier apps        |
-| Movistar · `com.telefonica.movistar`                    | Carrier app         |
-| Digitel · `com.moonshot.digitel.app`                    | VE carrier app      |
-| Sube · `com.sube.app`                                   | AR transit card     |
-| Avellaneda A Toque (?) · `com.avellanedaaltoque.aat`    | Local municipal app |
-| Prex (?) · `air.PrexArgentina`                          | Payments            |
-| Yummy Rides · `com.yummyrides`                          | Ride/rider app      |
-| Ridery · `com.ridery`                                   | AR ride-share       |
-| Airbnb · `com.airbnb.android`                           | Accommodation       |
-| DiDi · `com.didiglobal.passenger`                       | Mobility            |
+| App / Package                                        | Description                          |
+| ---------------------------------------------------- | ------------------------------------ |
+| Mercado Libre · `com.mercadolibre`                   | Marketplace                          |
+| Carrefour · `ar.com.carrefourargentina.app`          | AR supermarket                       |
+| Bandana (?) · `com.bandana.bandana`                  | AR shopping app                      |
+| Farmatodo · `com.farmatodo.app.ve`                   | VE pharmacy                          |
+| PedidosYa · `com.pedidosya`                          | Food delivery                        |
+| Morfy · `com.clubdelbajon.morfy`                     | AR dining discounts and guide        |
+| Yummy Customer · `com.yummy.customer`                | VE food delivery                     |
+| Google Maps · `com.google.android.apps.maps`         | Navigation and local transit         |
+| Organic Maps · `app.organicmaps`                     | Offline OpenStreetMap navigation     |
+| Uber · `com.ubercab`                                 | Mobility                             |
+| Cabify · `com.cabify.rider`                          | Mobility                             |
+| DiDi · `com.didiglobal.passenger`                    | Mobility                             |
+| Yummy Rides · `com.yummyrides`                       | VE ride-hailing                      |
+| Ridery · `com.ridery`                                | VE ride-share                        |
+| Yellw (?) · `co.yellw.yellowapp`                     | Mobility / service app (?)           |
+| Personal · `ar.com.personal` / `com.orange.miorange` | Carrier apps                         |
+| Movistar · `com.telefonica.movistar`                 | Carrier app                          |
+| Digitel · `com.moonshot.digitel.app`                 | VE carrier app                       |
+| Sube · `com.sube.app`                                | AR transit card                      |
+| Mi Argentina · `ar.gob.argentinagobar`               | Official AR digital ID and documents |
+| Avellaneda A Toque (?) · `com.avellanedaaltoque.aat` | Local municipal app                  |
+| Prex · `air.PrexArgentina`                           | AR/UY payments                       |
+| Eventbrite · `com.eventbrite.attendee`               | Event tickets                        |
+| Pasito (?) · `ar.pasito.pasito`                      | AR local / events app (?)            |
+| Bumeran · `com.bumex.android.bumeran`                | AR job board                         |
+| Computrabajo · `com.redarbor.computrabajo`           | LATAM job board                      |
+| Tiendanube · `com.nuvemshop.admin`                   | E-commerce storefront admin          |
 
 ### Media / files / cloud
 
@@ -213,71 +245,69 @@ Snapshot taken **2026-11-15** via `dumpsys` / `getprop` (right after the Lineage
 
 ### VPN / privacy / security
 
-| App / Package                                           | Description                   |
-| ------------------------------------------------------- | ----------------------------- |
-| WireGuard · `com.wireguard.android`                     | Fast VPN tunnel               |
-| Mullvad · `net.mullvad.mullvadvpn`                      | Anonymous VPN                 |
-| OpenVPN · `net.openvpn.openvpn`                         | Legacy VPN                    |
-| Shadowsocks · `com.github.shadowsocks`                  | Proxy client                  |
-| Tor Browser · `org.torproject.torbrowser`               | Censorship-resistant browsing |
-| Bitwarden · `com.x8bit.bitwarden`                       | Password manager              |
-| Bitwarden Authenticator · `com.bitwarden.authenticator` | TOTP                          |
-| SecScanQR · `de.t_dankworth.secscanqr`                  | QR scanner                    |
+| App / Package                                           | Description                             |
+| ------------------------------------------------------- | --------------------------------------- |
+| WireGuard · `com.wireguard.android`                     | Fast VPN tunnel                         |
+| Pangolin · `net.pangolin.Pangolin`                      | Zero-trust WireGuard tunnel mesh client |
+| Mullvad · `net.mullvad.mullvadvpn`                      | Anonymous VPN                           |
+| OpenVPN · `net.openvpn.openvpn`                         | Legacy VPN                              |
+| Shadowsocks · `com.github.shadowsocks`                  | Proxy client                            |
+| Tor Browser · `org.torproject.torbrowser`               | Censorship-resistant browsing           |
+| Bitwarden · `com.x8bit.bitwarden`                       | Password manager                        |
+| Bitwarden Authenticator · `com.bitwarden.authenticator` | TOTP                                    |
+| SecScanQR · `de.t_dankworth.secscanqr`                  | QR scanner                              |
 
 ### Remote / gaming
 
-| App / Package                                                          | Description                                        |
-| ---------------------------------------------------------------------- | -------------------------------------------------- |
-| Limelight · `com.limelight`                                            | Sunshine/GameStream client — streams desktop games |
-| Steam Link · `com.valvesoftware.steamlink`                             | Steam remote play                                  |
-| Moonlight-adjacent?? · `com.xiaoji.xtouch.google`                      | GameSir-ish controller tool (?)                    |
-| Flipper Zero · `com.flipperdevices.app`                                | Multi-tool device companion                        |
-| Xbox · `com.microsoft.xboxone.smartglass`                              | Xbox companion                                     |
-| Steam · `com.valvesoftware.android.steam.community`                    | Steam mobile                                       |
-| Steam Friends (website?) · `com.valvesoftware.android.steam.friendsui` | Steam friends list                                 |
-| Epic Games · `com.epicgames.portal`                                    | Fortnite store                                     |
-| Warframe Mobile · `com.digitalextremes.warframemobile`                 | Crossplay shooter                                  |
-| Warframe Companion · `com.digitalextremes.warframenexus`               | Companion app                                      |
-| Helltaker (NeutroTeam) · `com.NeutroTeam.Helltaker`                    | Puzzle game port                                   |
-| Awaria (NeutroTeam) · `com.NeutroTeam.Awaria`                          | Puzzle game port (?), sideloaded                   |
-| MechaBreak/Exo?? (?) · `com.bifrosttech.jump`                          | Unknown / sideloaded                               |
-| PPSSPP · `org.ppsspp.ppsspp`                                           | PSP emulator                                       |
-| RetroArch · `com.retroarch`                                            | Multi-console emulator                             |
-| SuperTuxKart · `org.supertuxkart.stk`                                  | FOSS kart racer                                    |
-| Breakout (?) · `me.lecaro.breakout`                                    | Casual breakout                                    |
-| FNF (?) · `me.funkin.fnf`                                              | Friday Night Funkin mobile                         |
-| CrossCode · `de.radicalfishgames.crosscode`                            | Action RPG port                                    |
-| Snake Reborn (?) · `com.snakereborn.app`                               | Casual snake                                       |
-| 2048 · `org.andstatus.game2048`                                        | Sliding puzzle                                     |
-| Mental Math · `com.helddertierwelt.mentalmath`                         | Brain training                                     |
-| Forkyz · `app.crossword.yourealwaysbe.forkyz`                          | Crossword/Cryptic source pack                      |
-| SGTPuzzles · `name.boyle.chris.sgtpuzzles`                             | Simon Tatham's puzzle collection port              |
-| Doodle · `xyz.zedler.patrick.doodle`                                   | FOSS drawing app                                   |
-| Memeboard (?) · `com.bluefirestudios.memeboard`                        | Meme keyboard                                      |
-| OMG Soundboard · `audio.omgsoundboard`                                 | Sound board                                        |
-| Google Calendar · `com.google.android.calendar`                        | Planner                                            |
-| Google Keep · `com.google.android.keep`                                | Notes                                              |
-| Trail Sense · `com.kylecorry.trail_sense`                              | Outdoor toolkit (compass, barometer)               |
-| Stride · `org.stridetasks.stride`                                      | Task tracker                                       |
-| Doodle (?) — `xyz.zedler.patrick.doodle`                               | See above                                          |
-| Kanade · `io.alexrintt.kanade`                                         | Unknown, sideloaded                                |
-| Dusk · `dev.twilitrealm.dusk`                                          | Unknown, sideloaded                                |
-| Termix · `com.karmaa.termix`                                           | Termux alternative (?)                             |
-| LibreCuts · `com.tharunbirla.librecuts`                                | Unknown, sideloaded                                |
-| Podroid · `com.excp.podroid`                                           | Podcast app, sideloaded                            |
-| Connect Enduser · `com.connect.enduser`                                | Unknown runtime/service, sideloaded                |
-| PhotosWoooper · `com.example.photoswooper`                             | Self-compiled dev build (`com.example.*`) — review |
-| GCam (Shamim) · `com.shamim.cam`                                       | Google Camera port                                 |
-| Gboard · `com.google.android.inputmethod.latin`                        | Keyboard                                           |
-| ARCore · `com.google.ar.core`                                          | AR runtime                                         |
-| SafetyCore / contactkeys / verifier                                    | Play/Android system services — not cleanup targets |
-| Office · `com.microsoft.office.officehubrow`                           | MS Office suite                                    |
+| App / Package                                                                          | Description                                        |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Limelight · `com.limelight`                                                            | Sunshine/GameStream client — streams desktop games |
+| Steam Link · `com.valvesoftware.steamlink`                                             | Steam remote play                                  |
+| Moonlight-adjacent?? · `com.xiaoji.xtouch.google`                                      | GameSir-ish controller tool (?)                    |
+| Flipper Zero · `com.flipperdevices.app`                                                | Multi-tool device companion                        |
+| Xbox · `com.microsoft.xboxone.smartglass`                                              | Xbox companion                                     |
+| Steam · `com.valvesoftware.android.steam.community`                                    | Steam mobile                                       |
+| Steam Friends (website?) · `com.valvesoftware.android.steam.friendsui`                 | Steam friends list                                 |
+| Epic Games · `com.epicgames.portal`                                                    | Fortnite store                                     |
+| Warframe Mobile · `com.digitalextremes.warframemobile`                                 | Crossplay shooter                                  |
+| Warframe Companion · `com.digitalextremes.warframenexus`                               | Companion app                                      |
+| Helltaker (NeutroTeam) · `com.NeutroTeam.Helltaker`                                    | Puzzle game port                                   |
+| Awaria (NeutroTeam) · `com.NeutroTeam.Awaria`                                          | Puzzle game port (?), sideloaded                   |
+| MechaBreak/Exo?? (?) · `com.bifrosttech.jump`                                          | Unknown / sideloaded                               |
+| PPSSPP · `org.ppsspp.ppsspp`                                                           | PSP emulator                                       |
+| RetroArch · `com.retroarch`                                                            | Multi-console emulator                             |
+| SuperTuxKart · `org.supertuxkart.stk`                                                  | FOSS kart racer                                    |
+| Breakout (?) · `me.lecaro.breakout`                                                    | Casual breakout                                    |
+| FNF (?) · `me.funkin.fnf`                                                              | Friday Night Funkin mobile                         |
+| CrossCode · `de.radicalfishgames.crosscode`                                            | Action RPG port                                    |
+| Snake Reborn (?) · `com.snakereborn.app`                                               | Casual snake                                       |
+| 2048 · `org.andstatus.game2048`                                                        | Sliding puzzle                                     |
+| Mental Math · `com.helddertierwelt.mentalmath`                                         | Brain training                                     |
+| Forkyz · `app.crossword.yourealwaysbe.forkyz`                                          | Crossword/Cryptic source pack                      |
+| SGTPuzzles · `name.boyle.chris.sgtpuzzles`                                             | Simon Tatham's puzzle collection port              |
+| Doodle · `xyz.zedler.patrick.doodle`                                                   | FOSS drawing app                                   |
+| Memeboard (?) · `com.bluefirestudios.memeboard`                                        | Meme keyboard                                      |
+| OMG Soundboard · `audio.omgsoundboard`                                                 | Sound board                                        |
+| Google Calendar · `com.google.android.calendar`                                        | Planner                                            |
+| Google Keep · `com.google.android.keep`                                                | Notes                                              |
+| Trail Sense · `com.kylecorry.trail_sense`                                              | Outdoor toolkit (compass, barometer)               |
+| Stride · `org.stridetasks.stride`                                                      | Task tracker                                       |
+| Kanade · `io.alexrintt.kanade`                                                         | Unknown, sideloaded                                |
+| Termix · `com.karmaa.termix`                                                           | Termux alternative (?)                             |
+| LibreCuts · `com.tharunbirla.librecuts`                                                | Unknown, sideloaded                                |
+| Podroid · `com.excp.podroid`                                                           | Podcast app, sideloaded                            |
+| Connect Enduser · `com.connect.enduser`                                                | Unknown runtime/service, sideloaded                |
+| PhotosWoooper · `com.example.photoswooper`                                             | Self-compiled dev build (`com.example.*`); review  |
+| GCam (Shamim) · `com.shamim.cam`                                                       | Google Camera port                                 |
+| Gboard · `com.google.android.inputmethod.latin`                                        | Keyboard                                           |
+| ARCore · `com.google.ar.core`                                                          | AR runtime                                         |
+| Play/Android services · `com.google.android.{safetycore,contactkeys,verifier,webview}` | System/Play user-space packages, not cleanup items |
+| Office · `com.microsoft.office.officehubrow`                                           | MS Office suite                                    |
 
 ### Cloud consoles / dev
 
 | App / Package                                        | Description                |
 | ---------------------------------------------------- | -------------------------- |
-| AWS (?) · `com.amazonaws.awsconsole` — not detected  |
 | GCP Console · `com.google.android.apps.cloudconsole` | Google Cloud admin         |
 | Google Cloud (?) · `com.google.android.apps.giant`   | Smart device companion (?) |
 | Azure (?) · `com.microsoft.azure`                    | Azure management           |
