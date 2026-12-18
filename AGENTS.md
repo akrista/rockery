@@ -34,18 +34,28 @@ Rockery is a Quartz 5 site that publishes an Obsidian vault (`content/`) to GitH
 
 ### Where content goes
 
-| Type     | Public (tracked)              | Private (not tracked)                |
-| -------- | ----------------------------- | ------------------------------------ |
-| Daily    | `content/daily/{yyyy}/{mm}/`  | `content/private/daily/{yyyy}/{mm}/` |
-| Topics   | `content/topics/{category}/`  | n/a                                  |
-| Projects | `content/projects/{project}/` | `content/private/projects/`          |
-| Ideas    | `content/ideas/`              | `content/private/ideas/`             |
-| Tasks    | `content/tasks/{entity}/`     | `content/private/tasks/{entity}/`    |
-| Drafts   | n/a                           | `content/private/scratch/`           |
+| Type             | Public (tracked)              | Private (not tracked)                |
+| ---------------- | ----------------------------- | ------------------------------------ |
+| Daily            | `content/daily/{yyyy}/{mm}/`  | `content/private/daily/{yyyy}/{mm}/` |
+| Topics           | `content/topics/{category}/`  | n/a                                  |
+| Projects         | `content/projects/{project}/` | `content/private/projects/`          |
+| Ideas            | `content/ideas/`              | `content/private/ideas/`             |
+| Tasks            | `content/tasks/{entity}/`     | `content/private/tasks/{entity}/`    |
+| Drafts           | n/a                           | `content/private/scratch/`           |
+| Wiki             | `content/wiki/`               | `content/private/wiki/`              |
+| Raw wiki sources | n/a                           | `content/private/raw/` (always)      |
 
 Also tracked: `content/archive/` (outdated), `content/quartz-docs/`, `content/obsidian-sandbox/`.
 
-Note types have skills (`rockery-daily-note`, `rockery-topic`, `rockery-idea`, `rockery-project`, `rockery-task-manager`). Use them. They hold the frontmatter and template details.
+Note types have skills (`rockery-daily-note`, `rockery-topic`, `rockery-idea`, `rockery-project`, `rockery-task-manager`, `rockery-wiki`). Use them. They hold the frontmatter and template details.
+
+## LLM Wiki
+
+Karpathy pattern: raw sources (immutable) → LLM-maintained wiki → this file as schema. Operations (ingest, query, lint) are in the `rockery-wiki` skill.
+
+- Two wikis: public (`content/wiki/`) and private (`content/private/wiki/`). Each has `index.md` and an append-only `log.md`.
+- Public wiki pages must never link to, quote, or name anything under `content/private/`. Private pages may link to public ones.
+- Choose the wiki on every ingest; private if unsure.
 
 ## Tasks
 
