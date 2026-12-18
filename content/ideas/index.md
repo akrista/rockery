@@ -10,3 +10,4 @@ If an idea solidifies, it either gets promoted to a topic (deep dive) or a proje
 ### Active Seeds
 
 - [[flipper-wifi-projects|Flipper Zero WiFi Board Projects]]: Experiments and ideas using the ESP32 developer board.
+- [[pana-superapp|Pana — a Super App for Venezuela]]: A super app for Venezuela on laravel-rust + LaraNative: money hub, Canasta inflation tracker, transporte, merchant tools.
