@@ -180,6 +180,16 @@ Executed via adb from the workstation (device `5d7f0a9e`). **All 26 Google accou
 
 **Device end-state**: TS enabled; `gms_privapp` disabled; GMS 26.46.33 /data shadow over APEX priv-app; Magisk 31.0; PIF v19 (tokay prop active; shiba copy + .bak alongside); accounts 26/26; verdict `NO_INTEGRITY`.
 
+## 2026-12-16 PIF canary renewal (adb, live device)
+
+Ran `autopif4.sh` on the expiry day (~Dec 16 estimate). Picked a **genuinely new canary**: **Pixel 11 Pro Fold (`yogi_beta`)**, build `ZP11.261120.006`, released 2026-12-15, security patch `2026-12-05`, `DEVICE_INITIAL_SDK_INT=37`, estimated expiry 2027-01-26. Installed as `custom.pif.prop` (tokay and 2026-12-13 runs backed up); Tricky Store `security_patch.txt` → `2026-12-05`; GMS DroidGuard + Play Store killed, then reboot.
+
+- **Slot flipped `_b` → `_a` on this reboot** (no ROM flash, no sideload — plain `adb reboot`). Root intact, all 8 modules enabled, `gms_privapp` still disabled. `fastboot flash boot` must target `_a` until the next flip.
+- Verified live: `zn-daemon` started at boot, zygote zygisk-injected, PIF injected into `com.google.android.gms.unstable` (memfd mappings), TS active, DroidGuard ran, Finsky logged "Integrity key attestation record generated" on both requests.
+- **Verdict still `NO_INTEGRITY`** (SPIC, 10:18 and 10:20 requests). The new canary did not fix it — the Dec-6 "stale canary" hypothesis is now much weaker.
+- **New prime suspect**: autopif4 warns first-API-level ≥ 36 may require an **RKP keybox**; yogi is API 37 and our keybox is the legacy 2026-10-08 one. Failing even basic integrity still points to server-side rules, but RKP is the next thing to research.
+- SPIC was frozen by Amarok (component-disabled); unfrozen via root `pm enable` to test — **re-hide SPIC** (and note Android 17 needs root to change component state; shell gets `SecurityException`).
+
 ## 2026-12-06 Magisk app re-hide
 
 The old stub (`uquxesec.yij`, hidden since Oct 1) had a persistent "requires additional setup" prompt; accepting it re-extracted magisk binaries but left the stub **unlaunchable** (no resolvable activity despite correct PM state). Clean recovery route:
@@ -228,6 +238,12 @@ Other findings along the way (all verified NOT the trigger): native `DetectMagis
 **BDV app (`com.bancodevenezuela.bdvdigital`) "Dispositivo no seguro".** Flutter app; safe_device plugin's `usbDebuggingCheck` (reads `Settings.Global adb_enabled`) is the trigger — **blocked whenever USB debugging is ON**. All local vectors verified clean before that conclusion: denylist row added (pristine ns confirmed), bootprops `flash.locked=1`/`veritymode=enforcing`, real `/system/xbin` 755+which, RootBeer flow pass, checkIntegrity 9 flags all false (signing cert SHA-256 `fb4ec028…308f` matches its hardcoded hash), dev-settings toggle eliminated, `isJailBroken` false (redmi/xiaomi branch). Accepted tradeoff: toggle USB debugging off to use BDV.
 
 **Cashea (`com.cashea.app`) / Sesame (`com.sesame.consumer`) "Get this app from Play".** After the OTA+GApps flash every package's packages.xml record carries `installInitiatorUninstalled="true"` → `installerPackageName=null`; those two apps treat the initiator record as "Play uninstalled it" → block. **Fix (data-safe):** `abx2xml /data/system/packages.xml → packages.txt` → sed **only** their two blocks to `installInitiatorUninstalled="false"` → `xml2abx` back → replace packages.xml (**`cp` over the existing file fails EPERM under SELinux; the working pattern is `rm -f`, then `cp`, then `chown system:system`, `chmod 660`, `restorecon`**; backup at `/data/system/packages.xml.bak-cashea`) → `su -c 'stop && start'` soft framework restart. Both apps verified working with full data intact. Maintenance note: this record flag may return after future Play/framework rebuilds — re-apply the sed if the block screen returns.
+
+## 2026-12-14: UBIi "Dispositivo rooteado" block (SOLVED) + denylist CLI gotcha
+
+- `ubii.ubiipagos.com.ubiiapp` (v46.1.2) toast-blocked "Dispositivo rooteado. No es posible usar esta aplicación" and redirected to the Play Store at launch. Its splash check is `RootTools.isRootAvailable()` (RootShell stats `su` in PATH dirs via a spawned shell) — it saw Magisk because **the denylist row added via raw `magisk --sqlite insert` never reached magiskd's in-memory set**: zygisk kept the app un-denied (10 magisk mounts visible in its ns).
+- Fix: `su -c 'magisk --denylist add <pkg> <pkg>'` — the CLI notifies magiskd; next spawn got a pristine namespace (0 magisk mounts) and the app opened the normal login flow. **Gotcha: never add denylist entries via raw sqlite inserts after boot; use `magisk --denylist add` (rows added before a reboot are fine — magiskd loads the DB at boot).**
+- Verified non-triggers: app's root check is simple RootTools; no Play Integrity request logged; installer attribution fine.
 
 ## Related
 
