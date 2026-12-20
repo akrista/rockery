@@ -17,6 +17,9 @@ tags:
 
 The repository lives at [`github.com/akrista/maga`](https://github.com/akrista/maga) and is bootstrapped across developer environments via [[dotfiles|`.akrista`]].
 
+> [!info] Roadmap
+> Skills bucket, per-project deployment, per-harness settings and deterministic secret delivery are designed in [[design-skills-bucket-and-project-scope]].
+
 ## Architecture & Tech Stack
 
 ```text
@@ -91,7 +94,7 @@ The **Plugins (`2`)** workspace discovers installed plugins per harness, inspect
 - [x] Add per-harness plugin discovery, toggling, bundled asset inspection, and native uninstallation (`plugins.toml`)
 - [x] Integrate `maga` installation and `slop/maga/config.toml` symlinking into [[dotfiles|`.akrista`]]
 - [ ] Evaluate **Harness Base Settings Management** in `maga` so general harness preferences (`theme`, `tui`, `permission`, `userSettings`) remain enforced even when native CLIs overwrite symlinks on disk
-- [ ] Verify end-to-end Windows path resolution and parity alongside [[powershell|PowerShell (`pwsh-pf`)]]
+- [ ] Verify end-to-end Windows path resolution and parity alongside [[pwsh-pf|PowerShell (`pwsh-pf`)]]
 
 ## Progress
 

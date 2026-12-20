@@ -69,6 +69,15 @@ To avoid conflicts between static dotfile templates and live agent state, respon
 
 ---
 
+## 🪟 Platform Split
+
+- **Unix (Linux now, macOS later)**: `.akrista` does everything: installer, shells, agents, skills.
+- **Windows**: [[pwsh-pf]] does the heavy lifting (profile, CLI tools, fonts, theme); `.akrista` only contributes shared config and the agent toolbelt. `mise` is Unix-only by design.
+- **Laravel local dev**: [[laravel-herd|Herd]] on Windows, [[lerd|Lerd]] on Linux. The old `laravel-cli` shell hook is retired; the leftover `source` lines in `.zshrc`/`.bashrc` still need removing.
+- [[nvim|Neovim]] is cloned by the installer on both.
+
+---
+
 ## 🧠 Agent Skills Architecture
 
 Every skill—custom or community—uses the [`skills`](https://skills.sh) CLI and `slop/skills-lock.json`:
