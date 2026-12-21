@@ -13,19 +13,20 @@ Live inventory of the **Redmi Note 13 Pro 5G ([[redmi-note-13-pro-5g|garnet]])**
 
 ## Phone Status
 
-Snapshot taken **2026-11-29** via `dumpsys` / `getprop` (previous snapshots 2026-11-15 and 2026-10-12); quick adb re-check **2026-12-06** — details of that session in [[setup-magisk-play-integrity-garnet]].
+Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026-11-29, 2026-11-15 and 2026-10-12) — session details in [[setup-magisk-play-integrity-garnet]].
 
 | Property       | Value                                                                                                                      |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| OS             | LineageOS 24.0 (Android 17, SDK 37), patch `2026-11-01`, build `CP2A.260605.016` / `d5a6ba7b05` (20261114 nightly)         |
-| Kernel         | Linux `5.10.269-gki-g5914233baabc` (`aarch64`)                                                                             |
-| Active slot    | `_b` (ROM + MindTheGapps 17.0.0 + Magisk all on `_b`)                                                                      |
+| OS             | LineageOS 24.0 (Android 17, SDK 37), patch `2026-12-01`, build `BP2A.250605.031.A3` / `581d030ea3` (`24.0-20261216` nightly) |
+| Kernel         | Linux `5.10.269-gki` (`aarch64`)                                                                                           |
+| Active slot    | `_a` (ROM + MindTheGapps 17.0.0-20261127 on `_a`; Magisk-patched boot flashed to **both** slots)                            |
 | SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                                                     |
 | Battery        | 100 %, full on AC                                                                                                          |
 | Battery health | 4,848 / 5,100 mAh charge counter (**95.1 %**, 2026-12-06)                                                              |
 | Storage        | 164 GB used / 462 GB total (36 %)                                                                                          |
 | Uptime         | 23 h 28 m                                                                                                                  |
-| Root           | Magisk 31.0 (`31000`, native DenyList enforced) + PIF v19 + Tricky Store v1.4.1 + BKI v1.6.1; Shamiko/Zygisk Next inactive; app hidden as stub `f.ynd.rssaoxyqa.r.q` (launcher label still "Magisk" — rename pending) |
+| Root           | Magisk 31.0 (`31000`) + PIF v19 (felix_beta canary, expiry 2027-01-26) + Tricky Store v1.4.1 with **RKP-provisioned keybox** (leaf expires 2027-01-01) + BKI v1.6.1; **Zygisk via Zygisk Next** (built-in zygisk OFF, denylist=0, Shamiko stealth); app hidden as stub `f.ynd.rssaoxyqa.r.q` (launcher label still "Magisk" — rename pending) |
+| Play Integrity | **`MEETS_DEVICE_INTEGRITY`** (SPIC 2026-12-20 — first full pass since the Dec-6 regression; the legacy keybox was revoked per Google's CRL) |
 | Remote access  | ADB over USB (`5d7f0a9e`); LAN Wi-Fi `192.168.0.16` (`adb_wifi_enabled=0`)                                                 |
 
 ## Mobile Lines

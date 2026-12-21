@@ -22,7 +22,7 @@ The **Redmi Note 13 Pro 5G** (model `2312DRA50G`, board/codename `garnet`, platf
 | **Storage**            | 512 GB UFS 2.2 (~462 GB usable data partition, 164 GB / 36% used)                                           |
 | **Display**            | 6.67" Flow AMOLED CrystalRes (1220×2712 px, 480 dpi, 120 Hz, Dolby Vision, Gorilla Glass Victus)            |
 | **Battery**            | 5100 mAh Li-poly (4893 mAh audited maximum capacity, **95.9% health**, 67W fast charging)                   |
-| **OS**                 | LineageOS 24.0 (`24.0-20261114-NIGHTLY-garnet`, build `d5a6ba7b05`)                                         |
+| **OS**                 | LineageOS 24.0 (`24.0-20261216` nightly, build `581d030ea3`)                                                |
 | **Android Version**    | Android 17 / SDK 37 (Build `CP2A.260605.016`, Security Patch `2026-11-01`)                                  |
 | **Kernel**             | Linux `5.10.269-gki-g5914233baabc` (AArch64, GKI)                                                           |
 | **Bootloader / State** | Unlocked (hardware unlocked; `ro.boot.verifiedbootstate=green` spoofed in userspace via `bootprops` module) |
@@ -107,7 +107,7 @@ To restore full compatibility without returning to stock Xiaomi HyperOS, root ac
 
 1. **Magisk Installation**:
    - Because `garnet` uses Snapdragon 7s Gen 2 with a standard GKI layout (no `init_boot`), the ramdisk resides in `boot.img`.
-   - Patching requires extracting `boot.img` from the matching LineageOS nightly payload (currently `24.0-20261114-NIGHTLY-garnet`), patching via the Magisk app, and flashing to the active slot (`boot_b`).
+   - Patching requires the matching nightly's standalone `boot.img` from the LineageOS mirror (currently `24.0-20261216`), patched on-device via `/data/adb/magisk/boot_patch.sh`, and fastboot-flashed to the newly active slot (both slots since 2026-12-20, so future OTAs don't eat root).
 2. **Zygisk & Stealth**:
    - Enable **Zygisk** inside Magisk settings.
    - Intended stealth design pairs **Shamiko** with native DenyList enforcement turned off; see the November 2026 audit note below for the current `denylist=1` / `zygisk=1` module conflict.
@@ -134,6 +134,8 @@ Witnessed live via `adb` (2026-10): LineageOS 23.2 / Android 16, security patch 
 **2026-10 update**: LineageOS moved to the Oct-14 nightly (`862414812a`, kernel `5.10.269-gki-g5a95bbe47a3d`); nightly updates overwrite `boot_b` and erase Magisk root, requiring a re-patch each time. GMS relocated into `/product/priv-app/GmsCore` (Play-signed 26.40.32) with RoleHolder privapp whitelist fix (`gms_privapp` v1) so GMS auth (YouTube/Maps sign-in) works; see [[setup-magisk-play-integrity-garnet]].
 
 **2026-11 update**: Upgraded on Nov 15 to **LineageOS 24.0** (`24.0-20261114-NIGHTLY-garnet`, Android 17 / SDK 37, build `CP2A.260605.016`, kernel `5.10.269-gki-g5914233baabc`) via recovery sideload alongside **MindTheGapps 17.0.0-arm64** and a Magisk 31.0 re-patched `boot.img` on slot `_b`. Live audit on `2026-11-29` confirmed 7 installed Magisk modules (`PlayIntegrityFork v19`, `Tricky Store v1.4.1`, `BetterKnownInstalled v1.6.1`, `bootprops 1.0`, `gms_privapp v1`, `Shamiko v1.2.5`, `Zygisk Next 1.5.0`), with an active settings conflict (`zygisk=1` and `denylist=1` both enabled in Magisk) leaving Shamiko and Zygisk Next inactive while native Magisk DenyList enforces hiding.
+
+**2026-12 update**: On `24.0-20261216` (patch `2026-12-01`, slot `_a`), Magisk-patched boot flashed to **both** slots so nightly OTAs no longer eat root. Zygisk conflict resolved: built-in zygisk **off**, Zygisk Next active (`zygote_next` service) with Shamiko in stealth blacklist mode (`denylist=0`, entries kept as config). **Play Integrity fully restored (`MEETS_DEVICE_INTEGRITY`, 2026-12-20)** — the December regression was the legacy Tricky Store keybox being **revoked** in Google's attestation CRL; replaced with an RKP-provisioned Google-signed keybox (device provisions via `remote_provisioning.hostname` prop restored at boot by a service.d script; the Tricky Store keybox renews manually ~every 10 days). Details in [[setup-magisk-play-integrity-garnet]].
 
 ## Related
 
