@@ -61,13 +61,17 @@ Use `[[wikilinks]]` on first mention of every entity or concept. Third person, f
 
 ## Query
 
-1. Read `index.md`, then the relevant pages. Search both wikis; label private-derived facts as such only in private answers.
-2. Answer with `[[citations]]` to pages.
-3. If the answer is reusable, offer to file it under `synthesis/`.
+The wiki is the synthesis layer; the whole vault (`content/`, public and private: daily, topics, projects, ideas, tasks, wikis) is the knowledge base. Search all of it.
+
+1. Read both `index.md` files for the compiled view.
+2. Search the vault: `qmd query "<question>" -c rockery` (hybrid), or `qmd search` for exact terms. Refresh with `qmd update` (and `qmd embed` after large changes) when notes changed. Fall back to `rg` if qmd is missing.
+3. Open the hits with `qmd get` or Read. Prefer wiki pages for settled knowledge, notes for current facts (task status, project state): notes win on conflicts.
+4. Answer with `[[citations]]`. Label private-derived facts as such only in private answers.
+5. If the answer is reusable, offer to file it under `synthesis/`. Never copy a note into the wiki: link to it and summarize only what the note does not already say.
 
 ## Lint
 
-Report, then fix with approval: contradictions, stale claims superseded by newer sources, orphan pages, concepts mentioned but without a page, missing cross-links, gaps worth a new source. Also run this leak check on the public wiki and fix any hit:
+Report, then fix with approval (cover the whole vault, not only the wikis): contradictions, stale claims superseded by newer sources, orphan pages, concepts mentioned but without a page, missing cross-links, gaps worth a new source. Also run this leak check on the public wiki and fix any hit:
 
 ```bash
 rg -n "private/|\[\[private" content/wiki
