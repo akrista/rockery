@@ -9,4 +9,4 @@ See [[wiki/log|the log]] for the chronological history of ingests, queries, and 
 
 ## Pages
 
-_No pages yet._
+- [[wiki/pixel-art-from-geometry|Pixel Art from Geometry]] — code-generated geometry converted to pixel art; dynamic game scenes without art skills.
