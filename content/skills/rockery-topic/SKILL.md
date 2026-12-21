@@ -118,4 +118,4 @@ Use sparingly: only when the information needs emphasis. The existing codebase u
 
 ## Privacy & data sanitization
 
-Topic notes are always public since they're general reference material. If the user asks for a topic involving proprietary or sensitive technology, flag it and suggest routing to private ideas or private projects instead.
+Topic notes are public by default since they are general reference material. If the content involves proprietary or sensitive material, write it to `content/private/topics/{category}/` instead (same template).

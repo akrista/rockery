@@ -80,5 +80,5 @@ grep "^## \[" log.md | tail -5
 
 ## Related
 
-- [[wiki/index|Rockery Wiki]]: live LLM-maintained wiki on this site
+- [[rockery-skills|Rockery skills]]: the skills that let an LLM maintain this vault
 - [[rockery-skills|Rockery Skills]]: agent skills used to structure notes in this repository

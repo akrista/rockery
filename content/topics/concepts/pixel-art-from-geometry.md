@@ -5,7 +5,7 @@ tags:
   - game-designs
   - pixel-arts
   - procedurals
-  - wikis
+  - knowledge-bases
 ---
 
 Programmers without art skills can produce convincing pixel art by describing game assets as code-generated geometry, then converting that geometry through a fixed pixel-art pipeline. Demonstrated by [Jonas Hietala](https://www.jonashietala.se/blog/2026/12/14/pixel_art_for_an_incompetent_artist/) on a Martian tycoon prototype; builds on [Emberwick](https://xikhar.github.io/emberwick-demo/) and [How to Make Real Pixel Art Games with AI](https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai).

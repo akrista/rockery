@@ -34,16 +34,16 @@ Rockery is a Quartz 5 site that publishes an Obsidian vault (`content/`) to GitH
 
 ### Where content goes
 
-| Type             | Public (tracked)              | Private (not tracked)                |
-| ---------------- | ----------------------------- | ------------------------------------ |
-| Daily            | `content/daily/{yyyy}/{mm}/`  | `content/private/daily/{yyyy}/{mm}/` |
-| Topics           | `content/topics/{category}/`  | n/a                                  |
-| Projects         | `content/projects/{project}/` | `content/private/projects/`          |
-| Ideas            | `content/ideas/`              | `content/private/ideas/`             |
-| Tasks            | `content/tasks/{entity}/`     | `content/private/tasks/{entity}/`    |
-| Drafts           | n/a                           | `content/private/scratch/`           |
-| Wiki             | `content/wiki/`               | `content/private/wiki/`              |
-| Raw wiki sources | n/a                           | `content/private/raw/` (always)      |
+| Type        | Public (tracked)              | Private (not tracked)                |
+| ----------- | ----------------------------- | ------------------------------------ |
+| Daily       | `content/daily/{yyyy}/{mm}/`  | `content/private/daily/{yyyy}/{mm}/` |
+| Topics      | `content/topics/{category}/`  | `content/private/topics/{category}/` |
+| Projects    | `content/projects/{project}/` | `content/private/projects/`          |
+| Ideas       | `content/ideas/`              | `content/private/ideas/`             |
+| Tasks       | `content/tasks/{entity}/`     | `content/private/tasks/{entity}/`    |
+| Drafts      | n/a                           | `content/private/scratch/`           |
+| Skills      | `content/skills/`             | n/a                                  |
+| Raw sources | n/a                           | `content/private/raw/` (always)      |
 
 Also tracked: `content/archive/` (outdated), `content/quartz-docs/`, `content/obsidian-sandbox/`.
 
@@ -51,11 +51,13 @@ Note types have skills (`rockery-daily-note`, `rockery-topic`, `rockery-idea`, `
 
 ## LLM Wiki
 
-Karpathy pattern: raw sources (immutable) → LLM-maintained wiki → this file as schema. Operations (ingest, query, lint) are in the `rockery-wiki` skill.
+Karpathy pattern, applied to the whole vault: raw sources (immutable) → notes the LLM maintains → this file as schema. There is no separate wiki folder. Operations (ingest, query, lint) are in the `rockery-wiki` skill.
 
-- Two wikis: public (`content/wiki/`) and private (`content/private/wiki/`). Each has `index.md` and an append-only `log.md`.
-- Public wiki pages must never link to, quote, or name anything under `content/private/`. Private pages may link to public ones.
-- Choose the wiki on every ingest; private if unsure.
+- Search before writing: `qmd query "<question>" -c rockery` (index at `~/.cache/qmd`, refresh with `qmd update` and `qmd embed`).
+- Raw sources go in `content/private/raw/`. The append-only log is `content/private/log.md`.
+- Public pages must never link to, quote, or name anything under `content/private/`. Private pages may link to public ones.
+- Decide public or private on every ingest; private if unsure.
+- `content/skills/` holds the published agent skills (public). Install them elsewhere with `bunx skills add akrista/rockery`.
 
 ## Tasks
 
