@@ -57,6 +57,7 @@ Karpathy pattern, applied to the whole vault: raw sources (immutable) → notes 
 - Raw sources go in `content/private/raw/`. The append-only log is `content/private/log.md`.
 - Public pages must never link to, quote, or name anything under `content/private/`. Private pages may link to public ones.
 - Decide public or private on every ingest; private if unsure.
+- Agents in other projects write here through Maga (`wiki_describe`, `wiki_write_note`, `wiki_append_log`); `.maga/wiki.toml` holds the rules Maga enforces and must stay in sync with the table above.
 - `content/skills/` holds the published agent skills (public). Install them elsewhere with `bunx skills add akrista/rockery`.
 
 ## Tasks

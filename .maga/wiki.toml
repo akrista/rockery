@@ -1,0 +1,71 @@
+# Rules Maga enforces when an agent writes notes here (see AGENTS.md for the conventions).
+[privacy]
+private_root = "content/private"
+forbidden_write_roots = ["content/skills", "content/quartz-docs", "content/obsidian-sandbox", "content/archive"]
+
+[log]
+path = "content/private/log.md"
+format = "## [{date}] {kind} | {title}"
+
+[[types]]
+name = "topic"
+description = "Deep-dive reference note (man-page style)"
+public_dir = "content/topics/{category}"
+private_dir = "content/private/topics/{category}"
+default_visibility = "public"
+required_frontmatter = ["title", "date", "tags"]
+
+[types.template]
+date = "{date}"
+tags = []
+
+[[types]]
+name = "daily"
+description = "Learning log of one day; a second entry the same day is appended"
+public_dir = "content/daily/{yyyy}/{mm}"
+private_dir = "content/private/daily/{yyyy}/{mm}"
+filename = "{date}-{slug}"
+default_visibility = "private"
+required_frontmatter = ["title", "date", "tags"]
+append_only = true
+
+[types.template]
+date = "{date}"
+tags = []
+
+[[types]]
+name = "idea"
+description = "Half-baked concept or brainstorm"
+public_dir = "content/ideas"
+private_dir = "content/private/ideas"
+default_visibility = "private"
+required_frontmatter = ["title", "date", "tags"]
+
+[types.template]
+date = "{date}"
+tags = []
+
+[[types]]
+name = "project"
+description = "Long-form documentation of a sustained project"
+public_dir = "content/projects/{slug}"
+private_dir = "content/private/projects/{slug}"
+filename = "index"
+default_visibility = "private"
+required_frontmatter = ["title", "date", "tags"]
+
+[types.template]
+date = "{date}"
+tags = []
+
+[[types]]
+name = "task"
+description = "Tracked task; status is active, pending, blocked or done"
+public_dir = "content/tasks/{entity}"
+private_dir = "content/private/tasks/{entity}"
+default_visibility = "private"
+required_frontmatter = ["title", "status", "tags"]
+
+[types.template]
+status = "pending"
+tags = []
