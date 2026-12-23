@@ -70,7 +70,7 @@ Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026
 | MJ PDF · `com.gitlab.mudlej.MjPdfReader`                             | Lightweight PDF reader (Moon+ based?)                  |
 | Kde Connect · `org.kde.kdeconnect_tp`                                | Phone ↔ desktop sync                                   |
 | LocalSend · `org.localsend.localsend_app`                            | LAN file transfer                                      |
-| Syncthing-Fork · `com.github.catfriend1.syncthingfork`               | Continuous P2P folder sync (`content/private`)         |
+| Syncthing-Fork · `com.github.catfriend1.syncthingfork`               | Continuous P2P folder sync (private vault folder)        |
 | RustDesk · `com.carriez.flutter_hbb`                                 | Remote desktop                                         |
 | AnyDesk · `com.anydesk.anydeskandroid` / `com.anydesk.adcontrol.ad1` | Remote desktop and input control plugin                |
 | Kvaesitso · `de.mm20.launcher2.release`                              | Search-focused FOSS launcher                           |

@@ -123,7 +123,7 @@ Open suspects (in order): **dual Zygisk** (Magisk v30.7 built-in `zygisk=1` + Zy
 
 - On-device rotating logcat via root: `/data/adb/service.d/reboottap.sh` → `/data/local/tmp/reboottap.log` (8 MB × 10, `system,main,crash` buffers, `=== BOOT <ts> reason=...` marker at each boot). **Remove by deleting that file** (kill `logcat` PIDs whose cmdline has `reboottap`).
 - Read out after a spontaneous reboot: find the **last** `=== BOOT` marker _before_ the reboot marker, then read 1–2 min backwards for the trigger (Watchdog/framework fatal/thermal).
-- Tethered streaming trap also runs from the workstation: `content/private/scratch/reboot-trap.sh` → `/tmp/opencode/garnet-trap/`.
+- Tethered streaming trap also runs from the workstation: a private scratch script (`reboot-trap.sh`) → `/tmp/opencode/garnet-trap/`.
 - Lesson: the "diagnostic recipe noted in maintenance log" (above) was never actually written — it is this trap section now. Also: build `ro.build.date` Oct 14 but `magisk -v` = **v30.7**, not v31.0 as the Sept audit noted → re-patch after each nightly uses v30.7 stable.
 
 ## 2026-11-15 LineageOS 24.0 Upgrade Session (adb, live device)
