@@ -2,6 +2,7 @@
 [privacy]
 private_root = "content/private"
 forbidden_write_roots = ["content/skills", "content/quartz-docs", "content/obsidian-sandbox", "content/archive"]
+check_exclude = ["content/skills", "content/topics/tools/rockery-skills.md"]
 
 [log]
 path = "content/private/log.md"
