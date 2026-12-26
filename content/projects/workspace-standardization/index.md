@@ -33,7 +33,7 @@ Success looks like: sitting down at any laptop, reaching any server with the sam
 
 ## Goals
 
-- [ ] Standardize dotfiles/config across every environment via the toolbelt repos below (dotfiles in `.akrista`, with `pwsh-pf` for Windows; also `nvim`, `selfhost`)
+- [ ] Standardize dotfiles/config across every environment via the toolbelt repos below (dotfiles in `.akrista`, Windows included; also `nvim`, `selfhost`)
 - [ ] Fix the Bitwarden SSH agent gap in non-native shells (see [[bitwarden-ssh-agent]]) so any tool, on any host, can authenticate the same way
 - [ ] Stand up OpenCode as a headless service (systemd) for remote, always-on access: work across multiple projects with different agents concurrently, without a terminal session tied to one laptop
 - [ ] Settle a clear lane per AI tool (see below) instead of switching between them ad hoc
@@ -48,7 +48,6 @@ All under `github.com/akrista`:
 | `.akrista`          | Cross-platform dotfiles, shell config, and `slop/` AI agent toolbelt         |
 | `maga`              | Rust TUI & canonical registry for MCP servers and harness plugins ([[maga]]) |
 | `nvim`              | Neovim editor configuration                                                  |
-| `pwsh-pf`           | Windows PowerShell 7 profile and CLI bootstrap                               |
 | `selfhost`          | Self-hosting configs                                                         |
 | `notakrista.com`    | Personal site/blog                                                           |
 | `claude-code-proxy` | Claude Code proxy, run on the Contabo VPS / personal servers                 |

@@ -31,4 +31,4 @@ varlock run -- <command> # run a command with the resolved environment
 ## Open
 
 - [ ] Run one real project through `varlock run` and record what breaks.
-- [ ] Windows: confirm it works from [[pwsh-pf]] with every MCP launcher in use.
+- [ ] Windows: confirm it works from the [[pwsh-pf|PowerShell profile]] with every MCP launcher in use.

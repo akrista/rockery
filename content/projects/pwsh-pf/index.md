@@ -1,8 +1,8 @@
 ---
-title: "pwsh-pf: Windows Counterpart of .akrista"
+title: "pwsh-pf: PowerShell Setup (merged into .akrista)"
 description: PowerShell 7 profile and CLI bootstrap that does on Windows what the .akrista dotfiles do on Unix
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-26
 tags:
   - projects
   - dotfiles
@@ -13,11 +13,14 @@ tags:
 
 ## Overview
 
-[`pwsh-pf`](https://github.com/akrista/pwsh-pf) ("Pretty PowerShell") is the Windows side of the personal environment. [[dotfiles|`.akrista`]] owns every Unix system (Linux today, macOS later) and only does a few things on Windows; `pwsh-pf` does the heavy lifting there.
+> [!info] Merged on 2026-12-26
+> `pwsh-pf` is archived. Its profile and setup script now live in `.akrista` under [`config/pwsh/`](https://github.com/akrista/.akrista/tree/master/config/pwsh), with the git history preserved.
+
+The PowerShell setup is the Windows side of the personal environment. [[dotfiles|`.akrista`]] is now the single repository for every system.
 
 ```text
-Windows  ->  pwsh-pf  (profile, CLI tools, fonts, theme)  ->  clones .akrista for shared config
-Unix     ->  .akrista (installer, shells, agents, skills)
+Windows  ->  .akrista/install.ps1  ->  config/pwsh/setup.ps1  (profile, CLI tools, fonts, theme)
+Unix     ->  .akrista              (installer, shells, agents, skills)
 ```
 
 ## What it does
@@ -25,7 +28,7 @@ Unix     ->  .akrista (installer, shells, agents, skills)
 - One-line install (`setup.ps1`) from an elevated PowerShell 7: backs up the existing profile, installs the profile, Oh My Posh, zoxide, Terminal-Icons, the CaskaydiaCove Nerd Font and the `lambdageneration` theme.
 - Installs CLI tools through Scoop (bat, gsudo, ripgrep, fd, gitui, eza, fzf via PSFzf, yazi).
 - The profile never installs or upgrades anything at shell startup; missing optional tools are skipped with a warning.
-- Profile is linked (symlink, needs Developer Mode or an elevated shell) to the checkout so `git pull` updates it; the `uak` helper does the pull. A copy install refreshes itself from GitHub.
+- Profile is linked (symlink, needs Developer Mode or an elevated shell) to the `.akrista` checkout so `git pull` updates it; the `uak` helper does the pull and re-runs the installer. A copy install refreshes itself from GitHub.
 - Personal overrides go in the all-hosts profile (`Edit-Profile`) or `custom.ps1`, never in the repo profile.
 - Installs `maga`, `opencode` and `pi` through bun, so it is also where the agent toolbelt arrives on Windows.
 

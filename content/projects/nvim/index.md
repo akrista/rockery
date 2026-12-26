@@ -27,5 +27,5 @@ tags:
 
 ## Notes
 
-- Windows needs the same external tools as Unix (git, make, unzip, gcc, ripgrep, fd, tree-sitter CLI); [[pwsh-pf]] installs most of them through Scoop.
+- Windows needs the same external tools as Unix (git, make, unzip, gcc, ripgrep, fd, tree-sitter CLI); the [[pwsh-pf|PowerShell setup]] in `.akrista` installs most of them through Scoop.
 - tmux used to leak pasted newlines into Neovim as escape sequences; fixed in `.akrista` (extended keys).

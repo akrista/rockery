@@ -61,7 +61,7 @@ The [`.akrista`](https://github.com/akrista/.akrista) repository is the unified,
 To avoid conflicts between static dotfile templates and live agent state, responsibilities are cleanly split between **`.akrista`** and **[[maga|Maga]]**:
 
 1. **Base Environment & Guidelines (`.akrista`)**:
-   - Bootstraps system packages, runtimes (`bun`, `fnm`, `uv`, `mise`, `rustup`), shells (`zsh`, `bash`, `pwsh-pf` on Windows), and CLI coding agents (**Antigravity**, **Claude Code**, **GitHub Copilot CLI**, **Grok CLI**, **OpenCode**, **Pi**, and **Maga**).
+   - Bootstraps system packages, runtimes (`bun`, `fnm`, `uv`, `mise`, `rustup`), shells (`zsh`, `bash`, PowerShell on Windows), and CLI coding agents (**Antigravity**, **Claude Code**, **GitHub Copilot CLI**, **Grok CLI**, **OpenCode**, **Pi**, and **Maga**).
    - Tracks clean `.example` templates for base harness settings (`slop/claude/settings.json.example`, `slop/opencode/opencode.json.example`, `slop/agy/config.json.example`, `slop/agy/hooks.json.example`) and links `slop/maga/config.toml` to `~/.config/maga/config.toml`.
    - Symlinks `slop/guidelines/AGENTS.md` into every harness's global instruction path (`~/.claude/CLAUDE.md`, `~/.copilot/copilot-instructions.md`, `~/.config/opencode/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.pi/agent/AGENTS.md`).
 2. **MCP Servers & Harness Plugins (`maga`)**:
@@ -72,7 +72,7 @@ To avoid conflicts between static dotfile templates and live agent state, respon
 ## 🪟 Platform Split
 
 - **Unix (Linux now, macOS later)**: `.akrista` does everything: installer, shells, agents, skills.
-- **Windows**: [[pwsh-pf]] does the heavy lifting (profile, CLI tools, fonts, theme); `.akrista` only contributes shared config and the agent toolbelt. `mise` is Unix-only by design.
+- **Windows**: `install.ps1` runs [[pwsh-pf|`config/pwsh/setup.ps1`]] (profile, CLI tools, fonts, theme), then links shared config and the agent toolbelt. `mise` is Unix-only by design.
 - **Laravel local dev**: [[laravel-herd|Herd]] on Windows, [[lerd|Lerd]] on Linux. The old `laravel-cli` shell hook is retired; the leftover `source` lines in `.zshrc`/`.bashrc` still need removing.
 - [[nvim|Neovim]] is cloned by the installer on both.
 
