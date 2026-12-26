@@ -17,6 +17,17 @@ Rockery has no separate wiki folder. The whole vault (`content/`, public and pri
 
 Synthesized knowledge uses the normal note types: public pages go in `content/topics/{category}/`, private ones in `content/private/topics/{category}/`. Follow the `rockery-topic` skill for frontmatter and template. There is no index file: Quartz generates navigation and `qmd` answers lookups.
 
+## Requirements
+
+Check a tool only when a step needs it. If it is missing, say which one and how to install it, then stop that step. Never install it yourself.
+
+| Tool       | Used for                 | Install                      |
+| ---------- | ------------------------ | ---------------------------- |
+| `qmd`      | search (fallback: `rg`)  | `bun add -g @tobilu/qmd`     |
+| `defuddle` | clipping web pages       | `bun add -g defuddle`        |
+| `pandoc`   | converting docx and html | `scoop` or `brew`: `pandoc`  |
+| `rg`       | private-link check       | `scoop` or `brew`: `ripgrep` |
+
 ## Hard rules
 
 - Raw sources are read-only. Create `content/private/raw/` on first use, no `.gitkeep`.
