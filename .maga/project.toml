@@ -1,0 +1,8 @@
+# What this vault needs beyond the global setup.
+[mcps]
+# Not needed to write notes or build the site.
+exclude = ["DBHub", "SSH", "Cloudflare"]
+
+[[skills]]
+source = "pbakaus/impeccable"
+names = ["impeccable"]

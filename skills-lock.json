@@ -1,70 +1,77 @@
 {
-  "version": 2,
   "skills": {
     "defuddle": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
+      "computedHash": "04273744af926c8d221af5d540a1725eec6eb1994ebf064e4173bd7db3d25037",
       "skillPath": "skills/defuddle/SKILL.md",
-      "computedHash": "04273744af926c8d221af5d540a1725eec6eb1994ebf064e4173bd7db3d25037"
+      "source": "kepano/obsidian-skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a",
+      "computedHash": "15cf2d33fb76c6778f85707788206038de0a85d522e0469fd215100c5390c454",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     },
     "json-canvas": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
+      "computedHash": "50bb31eb1cb11bd29a2a9906b8986c02dc871af6af1bb6a201960e38fb62c22a",
       "skillPath": "skills/json-canvas/SKILL.md",
-      "computedHash": "50bb31eb1cb11bd29a2a9906b8986c02dc871af6af1bb6a201960e38fb62c22a"
+      "source": "kepano/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-bases": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
+      "computedHash": "a2e4c2d8be71b4d01d3952f3339a917f6a78142968256cde99543f9a798e8440",
       "skillPath": "skills/obsidian-bases/SKILL.md",
-      "computedHash": "a2e4c2d8be71b4d01d3952f3339a917f6a78142968256cde99543f9a798e8440"
+      "source": "kepano/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-cli": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
+      "computedHash": "56a8c5edc06e8c9333dee3bc84fa731b7d098855a77cb9c94a0f9ad0678c7f7b",
       "skillPath": "skills/obsidian-cli/SKILL.md",
-      "computedHash": "56a8c5edc06e8c9333dee3bc84fa731b7d098855a77cb9c94a0f9ad0678c7f7b"
+      "source": "kepano/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-markdown": {
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
+      "computedHash": "1af4d0bb005b7c7adcb0ed918d49532e2e3dc81b49389f3811beb882b1d5b0ff",
       "skillPath": "skills/obsidian-markdown/SKILL.md",
-      "computedHash": "1af4d0bb005b7c7adcb0ed918d49532e2e3dc81b49389f3811beb882b1d5b0ff"
+      "source": "kepano/obsidian-skills",
+      "sourceType": "github"
     },
     "rockery-daily-note": {
-      "source": "akrista/.akrista",
       "commit": "3765ebdbc36e2f3815986c8cae0e3fbb5b866759",
-      "sourceType": "github",
+      "computedHash": "645809a26fcaefe658d07c62e81918e9726901fc34f3b06b97f1a6202e890198",
       "skillPath": "slop/skills/rockery-daily-note/SKILL.md",
-      "computedHash": "645809a26fcaefe658d07c62e81918e9726901fc34f3b06b97f1a6202e890198"
+      "source": "akrista/.akrista",
+      "sourceType": "github"
     },
     "rockery-idea": {
-      "source": "akrista/.akrista",
       "commit": "3765ebdbc36e2f3815986c8cae0e3fbb5b866759",
-      "sourceType": "github",
+      "computedHash": "3b7b49278c0a87680eaae87714816308c3d1d4b583641de7146292855b76431a",
       "skillPath": "slop/skills/rockery-idea/SKILL.md",
-      "computedHash": "3b7b49278c0a87680eaae87714816308c3d1d4b583641de7146292855b76431a"
+      "source": "akrista/.akrista",
+      "sourceType": "github"
     },
     "rockery-project": {
-      "source": "akrista/.akrista",
       "commit": "3765ebdbc36e2f3815986c8cae0e3fbb5b866759",
-      "sourceType": "github",
+      "computedHash": "a33c55bd0557130e774ebc8a42cb508d5cb6d7a9dbcc06042e6572dbb3e666d3",
       "skillPath": "slop/skills/rockery-project/SKILL.md",
-      "computedHash": "a33c55bd0557130e774ebc8a42cb508d5cb6d7a9dbcc06042e6572dbb3e666d3"
+      "source": "akrista/.akrista",
+      "sourceType": "github"
     },
     "rockery-task-manager": {
-      "source": "akrista/.akrista",
       "commit": "3765ebdbc36e2f3815986c8cae0e3fbb5b866759",
-      "sourceType": "github",
+      "computedHash": "2cfede5cd6bbbd0a46fcae08d3dd1e76cf0b1127c5ba3d8d4f4beb14d0485e71",
       "skillPath": "slop/skills/rockery-task-manager/SKILL.md",
-      "computedHash": "2cfede5cd6bbbd0a46fcae08d3dd1e76cf0b1127c5ba3d8d4f4beb14d0485e71"
+      "source": "akrista/.akrista",
+      "sourceType": "github"
     },
     "rockery-topic": {
-      "source": "akrista/.akrista",
       "commit": "3765ebdbc36e2f3815986c8cae0e3fbb5b866759",
-      "sourceType": "github",
+      "computedHash": "aceb33bd9014204bc45335bebdee95babeec8f3ca1dbc4105269c63fb865ee8d",
       "skillPath": "slop/skills/rockery-topic/SKILL.md",
-      "computedHash": "aceb33bd9014204bc45335bebdee95babeec8f3ca1dbc4105269c63fb865ee8d"
+      "source": "akrista/.akrista",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
