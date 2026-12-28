@@ -18,6 +18,7 @@ quartz/cli/tui/dist/
 .gemini
 .github/skills
 # maga: generated MCP configs (references only, never committed)
+/.maga/project.local.toml
 /.grok/config.toml
 /opencode.json
 /.github/copilot/settings.local.json
