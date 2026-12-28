@@ -133,12 +133,6 @@
       "commit": "c33591ef66882bff1b925ebbe1a77855756f5071",
       "installedAt": "2026-12-28T20:42:27.170Z"
     },
-    "hard-line-breaks": {
-      "source": "github:quartz-community/hard-line-breaks",
-      "resolved": "https://github.com/quartz-community/hard-line-breaks.git",
-      "commit": "e7312d5c2540a62290d8bed0ce764a70722a6e11",
-      "installedAt": "2026-12-28T20:42:26.529Z"
-    },
     "latex": {
       "source": "github:quartz-community/latex",
       "resolved": "https://github.com/quartz-community/latex.git",
