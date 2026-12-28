@@ -134,8 +134,6 @@ plugins:
     enabled: true
   - source: github:quartz-community/cname
     enabled: true
-  - source: github:quartz-community/canvas-page
-    enabled: true
   - source: github:quartz-community/content-page
     enabled: true
   - source: github:quartz-community/folder-page

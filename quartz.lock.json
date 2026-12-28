@@ -31,12 +31,6 @@
       "commit": "4b078fc505018d1caeba0744660d7abda43aa926",
       "installedAt": "2026-12-28T20:42:23.569Z"
     },
-    "canvas-page": {
-      "source": "github:quartz-community/canvas-page",
-      "resolved": "https://github.com/quartz-community/canvas-page.git",
-      "commit": "3d366dacab6962f08fc46283c5bf2683d3d79cd6",
-      "installedAt": "2026-12-28T20:42:23.105Z"
-    },
     "citations": {
       "source": "github:quartz-community/citations",
       "resolved": "https://github.com/quartz-community/citations.git",
