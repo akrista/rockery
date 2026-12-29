@@ -261,8 +261,16 @@ Executed via adb from the workstation. **End state: SPIC reports `MEETS_DEVICE_I
 
 **Renewal needed**: the RKP leaf expires **2027-01-01**. Renewal = re-run the fetchEekChain → RkpRefBridge → signCertificates flow (`/tmp/opencode/rkp-toolkit/` + `/tmp/opencode/refbridge/`), then re-stage `keybox.xml` into Tricky Store. rkpdapp keeps the device's own TEE keys fresh automatically; only the Tricky Store keybox is manual.
 
+## 2026-12-26: Binance root banner returned after the 2026-12-20 rework (SOLVED)
+
+- Symptom: `com.binance.dev` v3.17.1 showed the "Using Binance on a rooted device increases security risks…" Notice dialog on every launch (app unchanged since July — device-side cause).
+- Root cause: the 2026-12-20 switch to `zygisk=0` + `denylist=0` left **nothing actually hiding Magisk**. Empirical checks that day ("Shamiko active in stealth mode") never validated Binance's view: Zygisk Next was alive (PIF loaded in zygote maps) but Shamiko's so was **not** in zygote maps and ZN's `modules_info` listed only `playintegrityfix` — Binance's mount ns still had `/product/bin/su` (symlink to magisk), `/debug_ramdisk/.magisk`, and magisk `/product/bin` mounts. This is the exact open item 7 risk.
+- Fix: `magisk --denylist enable` (sets `denylist=1`; the 10 entries survived the rework untouched) → native DenyList unmount enforcement. Does not touch PIF/Tricky Store; zygisk stays 0 so ZN keeps working.
+- Verified: force-stop + fresh Binance launch → no banner; denylisted ns no longer sees `/product/bin/su` (TracerPid stays 0 — native denylist hides by unmounting, not by staying attached). Magisk CLI also stopped flapping ("Root is required" intermittents observed while Binance ran pre-fix are gone).
+- **Config lesson**: the proven hide config on this device is `zygisk=0` (ZN requirement) **plus `denylist=1`** (native enforcement). `denylist=0` + "Shamiko will cover it" is not verifiable from zygote state alone — always verify from a denylisted app's own mount ns (`nsenter -t <pid> -m -- which su`).
+
 **Open items** (supersedes the list at 2026-12-06):
-1. ~~Zygisk conflict~~ — resolved 2026-12-20 (zygisk=0, ZN + Shamiko stealth).
+1. ~~Zygisk conflict~~ — resolved 2026-12-20 (zygisk=0, ZN) + 2026-12-26 (denylist=1 restored; see that session note).
 2. DenyList drift — minor; current entries still current.
 3. ~~PIF canary renewal~~ — felix active; next natural expiry 2027-01-26.
 4. ~~NO_INTEGRITY root cause~~ — revoked keybox, replaced 2026-12-20.
