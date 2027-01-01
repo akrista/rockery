@@ -284,3 +284,16 @@ Executed via adb from the workstation. **End state: SPIC reports `MEETS_DEVICE_I
 - [[garnet-mobile-status]]: live app inventory and device status snapshot
 - [[redmi-note-13-pro-5g]]: hardware specs and build audit
 - [[workspace-standardization]]: workspace environment inventory
+
+## 2027-01-01: RKP keybox expired at 16:16 UTC -> re-provisioned (SOLVED same day)
+
+- The 2026-12-20 RKP leaf (581d030ea3 nightly era, O=TEE leaf) expired 2027-01-01 16:16 UTC as documented; Tricky Store never auto-rotates its keybox.xml (the rkpd daily provisioning only covers rkpd's own TEE-held keys, whose blobs are KMKD handles - not extractable). NO_INTEGRITY confirmed via SPIC (reinstalled from the official GitHub release herzhenr/spic-android v1.4.0 - the previously installed copy had a manifest-declared but missing MainActivity and sat disabled).
+- Renewal pipeline (all from the workstation, adb + root; the old /tmp/opencode/rkp-toolkit + efbridge working dirs were gone and were rebuilt):
+  1. etchEekChain POST https://remoteprovisioning.googleapis.com/v1:fetchEekChain, Content-Type pplication/cbor, body = CBOR map {fingerprint: <any fp string>, id: 42} -> challenge + EEK chains (P-256 + X25519).
+  2. TEE CSR via the toolkit bridge (kanseijo/rkp-toolkit v1.1.0 kp_bridge.jar run through pp_process64 with CLASSPATH=jar:rkpdapp.apk): HAL v1 (generateCertificateRequest, X25519 EEK) returns mac | deviceInfo | protectedData pieces.
+  3. CSR assembly - the toolkit's kp_csr.build_csr_v2 is NOT accepted by the current server. The rkpd-faithful assembly (mirrors com.android.rkpdapp.utils.CborUtils.buildCertificateRequest + SystemInterface.generateCsr, source read from android.googlesource.com platform/packages/modules/RemoteKeyProvisioning):
+     [[DeviceInfo(inline CBOR map), {fingerprint: ro.build.fingerprint}], challenge, ProtectedData(inline CBOR), COSE_Mac0] where COSE_Mac0 = [bstr(.cbor {1:5}), {}, bstr(.cbor [COSE_Key(inline)]), bstr(mac)].
+     Gotchas that cost the day: the MAC0 protected field must be str({1:5}), NOT an empty bstr (toolkit bug -> "Couldn't decode MACed keys"); the COSE_Key must be an inline CBOR map in the payload array, NOT a bstr (-> "MAC on the public keys failed to validate"); ignore the [version, ...]/AuthenticatedRequest wrapper red herring (v3 shape, wrong here); the challenge is single-use - keep fetchEekChain -> CSR -> signCertificates in one pass.
+  4. signCertificates?challenge=<urlsafe-b64> -> 4 certs (leaf O=TEE, CN=ff1722af... + Droid CA3 -> Droid CA2 -> Key Attestation CA1). Package keybox.xml (SEC1 EC key, leaf-first), stage into /data/adb/tricky_store/keybox.xml, wipe key_db/keystore.db*, reboot (the daemon renames itself TrickyStore; pidof daemon finds nothing).
+- Verdict: SPIC 2027-01-01 23:21 UTC -> **MEETS_DEVICE_INTEGRITY**. New leaf expires **2027-01-14 20:55 UTC** (~13-day leaves now, not 11). Renewal task: [[renew-garnet-pif-canary]] (private).
+- Also done the same day: Magisk stub renamed (launcher label now "Settings", new package xol.ckhirluiykrpj; the hide/restore toggle lives on the eye icon of the Home screen App card, not in Settings); SPIC reinstalled; snapshot refreshed (build CP2A.260605.016/99fae6616c, VE SIMs Movistar+Digitel moved onto garnet).
