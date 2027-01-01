@@ -33,7 +33,7 @@ This note serves as the **single source of truth and living draft** for what is 
 
 1. **Workbench & Hub**: [notakrista.com](https://notakrista.com)  
    _Title_: `notakrista.com; Personal Workbench & Application Hub`  
-   _Description_: Production Laravel/Livewire web hub, systems inventory, and character sheet.
+   _Description_: Production Laravel for Rust + Inertia React web hub, systems inventory, and character sheet.
 2. **Public PKB & Garden**: [rockery.notakrista.com](https://rockery.notakrista.com)  
    _Title_: `Rockery; Digital Garden & Public PKB`  
    _Description_: Personal knowledge base and static garden built on Quartz 5.
@@ -51,7 +51,7 @@ Background spanning data engineering, DevOps, and full-stack development, with e
 
 What I work with:
 • Data & BI: Relational schema design, ETL/ELT pipelines, query optimization, T-SQL, PostgreSQL, MySQL, ClicData.
-• Backend: PHP 8.x, Laravel (Octane, Livewire, Filament), Python, REST APIs.
+• Backend: PHP 8.x, Laravel (Octane, Livewire, Filament), Rust (Laravel for Rust), Python, REST APIs.
 • Systems & DevOps: Linux administration, Docker, Podman, CI/CD, edge routing (OpenWrt).
 • Open Source: Author of Rockery (digital garden).
 
@@ -67,7 +67,7 @@ Trayectoria en ingeniería de datos, DevOps y desarrollo full-stack, con experie
 
 Áreas de trabajo:
 • Datos y BI: Diseño de esquemas relacionales, pipelines ETL/ELT, optimización de queries, T-SQL, PostgreSQL, MySQL, ClicData.
-• Backend: PHP 8.x, Laravel (Octane, Livewire, Filament), Python, APIs REST.
+• Backend: PHP 8.x, Laravel (Octane, Livewire, Filament), Rust (Laravel for Rust), Python, APIs REST.
 • Sistemas y DevOps: Administración Linux, Docker, Podman, CI/CD, enrutamiento edge (OpenWrt).
 • Código Abierto: Autor de Rockery (jardín digital).
 

@@ -5,12 +5,13 @@ tags:
   - project
   - portfolio
   - laravel
+  - rust
   - web-development
 ---
 
 # notakrista.com
 
-A unified personal brand, landing page, and application hub for Jorge Thomas (akrista). This project consolidates standalone tools and profiles into a single production application built with Laravel, replacing the previous Astro-based architecture.
+A unified personal brand, landing page, and application hub for Jorge Thomas (akrista). This project consolidates standalone tools, personal ledgers, and profiles into a single production application running on Laravel for Rust (`laravel-rust`) and Inertia React, evolving from the earlier PHP Laravel 13 and Astro architectures.
 
 ## Overview
 
@@ -24,27 +25,36 @@ Additionally, the project involves migrating and consolidating existing standalo
 
 ### P0: Critical & Immediate
 
-- [ ] **Laravel Foundation Setup**: Initialize the new Laravel project codebase and configure deployment to the Contabo VPS (`notakrista`).
+- [x] **Laravel Foundation & Rust Cutover**: Initialize the application stack, port all public, user, and back-office surfaces to `laravel-rust` + Inertia React, and deploy to the Contabo VPS (`notakrista`).
 
 ### P1: Core Features
 
-- [ ] **Personal Brand Landing Page**: Design and implement a modern, responsive landing page detailing professional experience and skills.
-- [x] **Migrate Todoticket Calculator**: Port the Todoticket calculator logic from Astro into a Laravel controller/view.
-- [ ] **Project Showcase Directory**: Create a page/section dynamically highlighting public and private personal projects.
+- [x] **Personal Brand Landing Page**: Design and implement the Gruvbox "Working Bench" landing page detailing professional experience, consulting scopes, and skills.
+- [x] **Migrate Todoticket Calculator**: Port the Todoticket calculator logic from Astro into Laravel and subsequently into Rust (`src/services/todoticket_calculator.rs`).
+- [x] **Project Showcase Directory**: Ship `/foundry` highlighting open-source starter kits, database collaborations, and hosted tools.
 
 ### P2: Enhancements
 
-- [ ] **Private Projects Gateway**: Set up secure access rules or portals for managing personal/private utility apps.
-- [ ] **Analytics & Tracking**: Implement lightweight privacy-focused analytics to monitor page traffic.
+- [x] **Private Back-of-House & Auth Gateway**: Implement WebAuthn passkeys, TOTP 2FA, Spatie RBAC (`142` permissions), and `/admin` back-of-house management.
+- [x] **Analytics & Privacy Disclosure**: Integrate Google Analytics and Microsoft Clarity with a visible first-visit privacy disclosure banner.
 
 ## Architecture / Tech Stack
 
-- **Framework**: Laravel (PHP)
-- **Styling**: Tailwind CSS or Vanilla CSS (to be confirmed)
-- **Deployment Host**: Contabo VPS (`notakrista`)
-- **Legacy Stack (to be migrated)**: Astro (static/SSG)
+- **Backend**: Rust (`laravel-rust 0.1`, `laravel-passkey`, `spatie-laravel-permission`, `lettre`)
+- **Frontend**: React 19, Inertia v3, TypeScript, Tailwind CSS v4 (Gruvbox OKLCH "Working Bench" system)
+- **Database & Cache**: PostgreSQL 18 (`postgis`) and Valkey
+- **Deployment Host**: Contabo VPS (`notakrista`: `notakrista-app`, `notakrista-scheduler`, `notakrista-queue`)
+- **Retired Stacks**: PHP Laravel 13 / Filament v5 / Livewire v4 (July to December 2026) and Astro SSG (pre-July 2026)
 
 ## Progress
+
+### 2026-12-06
+
+- Aligned public workbench copy with Rockery: retired the emergency earthquake appeal on `/` and reframed `/donations` around historical recovery documentation, added `cal.com/akrista/30min` booking and fixed-scope consulting tracks, and updated skills to include BI/Data Engineering leadership and EFSET C2 English.
+
+### 2026-12-04
+
+- Cut over production `www.notakrista.com` from PHP Laravel 13 to `laravel-rust 0.1` + React 19 + Inertia v3 (`56a5595`), unifying the HTTP server, scheduler, and queue worker in a single Rust container image and retiring the temporary `new.notakrista.com` staging stack.
 
 ### 2026-07-21
 

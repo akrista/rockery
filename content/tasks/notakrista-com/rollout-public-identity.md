@@ -23,8 +23,8 @@ Track the overhaul and synchronization of public profiles, resume, GitHub presen
 
 - [ ] Apply updated LinkedIn headline, About section, and TBTB promotion in LinkedIn account.
 - [ ] Add independent consulting entry (notakrista) on LinkedIn to account for senior client work.
-- [ ] Commit and push updated GitHub profile README (`akrista/README.md`).
-- [x] Update notakrista.com hero bio and skills matrix (`welcome.blade.php`, `skills.blade.php`).
+- [x] Commit and push updated GitHub profile README (`akrista/README.md`).
+- [x] Update notakrista.com hero bio, stats, and skills matrix (`Welcome.tsx`, `Skills.tsx`, `Stats.tsx`).
 
 ## Related
 

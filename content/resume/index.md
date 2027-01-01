@@ -111,7 +111,7 @@ _IT Specialist (Feb 2021 – May 2022)_
 ## Flagship Open-Source & Projects
 
 - **[[infrastructure-tuning|Infrastructure Tuning]]**: Bare-metal workstation and cloud VPS optimization covering TCP BBR congestion control, Zram/Zstd, Btrfs filesystem parameters, and container fleets.
-- **[[notakrista-com|notakrista.com]]**: Production Laravel application hub, equipment inventory, and interactive character sheet.
+- **[[notakrista-com|notakrista.com]]**: Production application hub, equipment inventory, and interactive character sheet built on Laravel for Rust, React 19, and Inertia.
 - **[[rockery|Rockery PKB]]**: Public digital garden and personal knowledge base built on Quartz 5.
 
 ---

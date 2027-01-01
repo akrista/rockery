@@ -111,7 +111,7 @@ _Especialista de TI (Feb 2021 – May 2022)_
 ## Proyectos Destacados de Código Abierto
 
 - **[[infrastructure-tuning|Infrastructure Tuning]]**: Optimización bare-metal y cloud VPS de parámetros de kernel (TCP BBR), compresión Zstd/Zram, Btrfs y orquestación de contenedores.
-- **[[notakrista-com|notakrista.com]]**: Hub de aplicaciones en Laravel, inventario de equipamiento y hoja interactiva de personaje.
+- **[[notakrista-com|notakrista.com]]**: Hub de aplicaciones en producción, inventario de equipamiento y hoja interactiva de personaje construido sobre Laravel for Rust, React 19 e Inertia.
 - **[[rockery|Rockery PKB]]**: Jardín digital y base de conocimiento pública construida sobre Quartz 5.
 
 ---
