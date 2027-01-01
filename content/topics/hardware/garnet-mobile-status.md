@@ -13,35 +13,34 @@ Live inventory of the **Redmi Note 13 Pro 5G ([[redmi-note-13-pro-5g|garnet]])**
 
 ## Phone Status
 
-Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026-11-29, 2026-11-15 and 2026-10-12) — session details in [[setup-magisk-play-integrity-garnet]].
+Snapshot taken **2027-01-01** via `dumpsys` / `getprop` (previous snapshots 2026-12-20, 2026-11-29, 2026-11-15 and 2026-10-12) — session details in [[setup-magisk-play-integrity-garnet]].
 
-| Property       | Value                                                                                                                      |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| OS             | LineageOS 24.0 (Android 17, SDK 37), patch `2026-12-01`, build `BP2A.250605.031.A3` / `581d030ea3` (`24.0-20261216` nightly) |
-| Kernel         | Linux `5.10.269-gki` (`aarch64`)                                                                                           |
-| Active slot    | `_a` (ROM + MindTheGapps 17.0.0-20261127 on `_a`; Magisk-patched boot flashed to **both** slots)                            |
-| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                                                     |
-| Battery        | 100 %, full on AC                                                                                                          |
-| Battery health | 4,848 / 5,100 mAh charge counter (**95.1 %**, 2026-12-06)                                                              |
-| Storage        | 164 GB used / 462 GB total (36 %)                                                                                          |
-| Uptime         | 23 h 28 m                                                                                                                  |
+| Property       | Value                                                                                                                                                                                                                                                                                                                                         |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OS             | LineageOS 24.0 (Android 17, SDK 37), patch `2026-12-01`, build `CP2A.260605.016` / `99fae6616c` (fingerprint base `BP2A.250605.031.A3`)                                                                                                                                                                                                       |
+| Kernel         | Linux `5.10.269-gki-g5914233baabc` (`aarch64`)                                                                                                                                                                                                                                                                                                |
+| Active slot    | `_a` (ROM + MindTheGapps 17.0.0-20261127 on `_a`; Magisk-patched boot flashed to **both** slots)                                                                                                                                                                                                                                              |
+| SoC            | Snapdragon 7s Gen 2 (`SM7435`, `qcom`)                                                                                                                                                                                                                                                                                                        |
+| Battery        | 100 %, charging (AC)                                                                                                                                                                                                                                                                                                                          |
+| Battery health | 4,855 / 5,100 mAh charge counter (**95.2 %**, 2027-01-01)                                                                                                                                                                                                                                                                                     |
+| Storage        | 171 GB used / 462 GB total (37 %)                                                                                                                                                                                                                                                                                                             |
+| Uptime         | 11 d 21 h                                                                                                                                                                                                                                                                                                                                     |
 | Root           | Magisk 31.0 (`31000`) + PIF v19 (felix_beta canary, expiry 2027-01-26) + Tricky Store v1.4.1 with **RKP-provisioned keybox** (leaf expires 2027-01-01) + BKI v1.6.1; **Zygisk via Zygisk Next** (built-in zygisk OFF, denylist=0, Shamiko stealth); app hidden as stub `f.ynd.rssaoxyqa.r.q` (launcher label still "Magisk" — rename pending) |
-| Play Integrity | **`MEETS_DEVICE_INTEGRITY`** (SPIC 2026-12-20 — first full pass since the Dec-6 regression; the legacy keybox was revoked per Google's CRL) |
-| Remote access  | ADB over USB (`5d7f0a9e`); LAN Wi-Fi `192.168.0.16` (`adb_wifi_enabled=0`)                                                 |
+| Play Integrity | **`MEETS_DEVICE_INTEGRITY`** (SPIC 2026-12-20 — first full pass since the Dec-6 regression; the legacy keybox was revoked per Google's CRL); **re-check pending 2027-01-01** — the installed SPIC 1.4.0 has no launcher activity, reinstall it                                                                                                |
+| Remote access  | ADB over USB (`5d7f0a9e`); LAN Wi-Fi `192.168.7.2` (`adb_wifi_enabled=0`)                                                                                                                                                                                                                                                                     |
 
 ## Mobile Lines
 
-| Slot | Carrier                         | Status                  | Notes                                                     |
-| ---- | ------------------------------- | ----------------------- | --------------------------------------------------------- |
-| 1    | **Personal** (AR, PLMN `72234`) | Registered, LTE + IWLAN | Voice/SMS home network, data over Wi-Fi calling preferred |
-| 2    | Empty                           | `NOT_READY`             | No line installed                                         |
+| Slot | Carrier                         | Status           | Notes             |
+| ---- | ------------------------------- | ---------------- | ----------------- |
+| 1    | **Movistar** (VE, PLMN `73404`) | Registered, HSPA | VE voice/SMS line |
+| 2    | **Digitel** (VE, PLMN `73402`)  | Registered, LTE  | VE line           |
 
-- Cell signal (LTE Band 7, 20 MHz, RSRP -100 dBm, RSSI -67 dBm, level 3 of 5) indoor reception.
-- Number not exposed via `gsm.sim.msisdn` (carrier doesn't publish it to the OS).
+- Both VE lines moved to garnet in the December 2026 SIM reshuffle; the international lines (**Personal** AR, **Orange** ES) live on the [[redmi-note-9s]].
 
 ## Installed Apps
 
-234 third-party packages as of 2026-11-29 (up from 175 on 2026-10-12). Grouped by purpose; package id kept for adb references. Descriptions marked **(?)** were inferred from the package id.
+234 third-party packages as of 2026-11-29 (up from 175 on 2026-10-12); **222 as of 2027-01-01** — see [[#Hygiene]] for the diff (the tables below still show the 2026-11-29 inventory). Grouped by purpose; package id kept for adb references. Descriptions marked **(?)** were inferred from the package id.
 
 ### Termux / device tooling
 
@@ -70,7 +69,7 @@ Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026
 | MJ PDF · `com.gitlab.mudlej.MjPdfReader`                             | Lightweight PDF reader (Moon+ based?)                  |
 | Kde Connect · `org.kde.kdeconnect_tp`                                | Phone ↔ desktop sync                                   |
 | LocalSend · `org.localsend.localsend_app`                            | LAN file transfer                                      |
-| Syncthing-Fork · `com.github.catfriend1.syncthingfork`               | Continuous P2P folder sync (private vault folder)        |
+| Syncthing-Fork · `com.github.catfriend1.syncthingfork`               | Continuous P2P folder sync (private vault folder)      |
 | RustDesk · `com.carriez.flutter_hbb`                                 | Remote desktop                                         |
 | AnyDesk · `com.anydesk.anydeskandroid` / `com.anydesk.adcontrol.ad1` | Remote desktop and input control plugin                |
 | Kvaesitso · `de.mm20.launcher2.release`                              | Search-focused FOSS launcher                           |
@@ -93,32 +92,32 @@ Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026
 
 ### Communication
 
-| App / Package                                          | Description                    |
-| ------------------------------------------------------ | ------------------------------ |
-| WhatsApp · `com.whatsapp`                              | Main messaging channel         |
-| WhatsApp Business · `com.whatsapp.w4b`                 | Second number / merchant chats |
-| Signal · `org.thoughtcrime.securesms`                  | E2EE messaging                 |
-| Telegram · `org.telegram.messenger.web`                | Communities and channels       |
-| Messenger · `com.facebook.orca`                        | Facebook messaging             |
-| Discord · `com.discord`                                | Communities / gaming chats     |
-| KakaoTalk · `com.kakao.talk`                           | Korean contacts                |
-| LINE · `jp.naver.line.android`                         | JP/TW contacts                 |
-| Battle.net · `com.blizzard.messenger`                  | Blizzard friends chat          |
-| Snapchat · `com.snapchat.android`                      | Ephemeral social               |
-| Briar · `org.briarproject.briar.android`               | Peer-to-peer offline messaging |
-| Google Messages · `com.google.android.apps.messaging`  | SMS/RCS fallback               |
+| App / Package                                          | Description                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| WhatsApp · `com.whatsapp`                              | Main messaging channel                                                                                                                                                                                                                                                                     |
+| WhatsApp Business · `com.whatsapp.w4b`                 | Second number / merchant chats                                                                                                                                                                                                                                                             |
+| Signal · `org.thoughtcrime.securesms`                  | E2EE messaging                                                                                                                                                                                                                                                                             |
+| Telegram · `org.telegram.messenger.web`                | Communities and channels                                                                                                                                                                                                                                                                   |
+| Messenger · `com.facebook.orca`                        | Facebook messaging                                                                                                                                                                                                                                                                         |
+| Discord · `com.discord`                                | Communities / gaming chats                                                                                                                                                                                                                                                                 |
+| KakaoTalk · `com.kakao.talk`                           | Korean contacts                                                                                                                                                                                                                                                                            |
+| LINE · `jp.naver.line.android`                         | JP/TW contacts                                                                                                                                                                                                                                                                             |
+| Battle.net · `com.blizzard.messenger`                  | Blizzard friends chat                                                                                                                                                                                                                                                                      |
+| Snapchat · `com.snapchat.android`                      | Ephemeral social                                                                                                                                                                                                                                                                           |
+| Briar · `org.briarproject.briar.android`               | Peer-to-peer offline messaging                                                                                                                                                                                                                                                             |
+| Google Messages · `com.google.android.apps.messaging`  | SMS/RCS fallback                                                                                                                                                                                                                                                                           |
 | Bitsie (?) · `app.coreply.coreplyapp`                  | Coreply AI reply suggester (v3): Gemini 3.8 Flash drafts next-message suggestions from on-screen text in enabled messaging apps (WhatsApp, WA Business, Telegram, Instagram, LINE, Messenger, Snapchat, Google Messages); accessibility-service based; verified working end-to-end 2026-12 |
-| Jomi (?) · `llc.app.jomi.jomi`                         | Unknown / sideloaded           |
-| Meet (Duo) · `com.google.android.apps.tachyon`         | Video calls                    |
-| Gmail · `com.google.android.gm`                        | Email                          |
-| Thunderbird · `net.thunderbird.android`                | FOSS email client              |
-| Outlook · `com.microsoft.office.outlook`               | Work email                     |
-| Google Contacts · `com.google.android.contacts`        | Contacts                       |
-| Google Translate · `com.google.android.apps.translate` | Translation                    |
-| RTranslator · `nie.translator.rtranslator`             | FOSS offline translation       |
-| Microsoft Teams · `com.microsoft.teams`                | Work meetings                  |
-| Zoom · `us.zoom.videomeetings`                         | Video conferencing             |
-| Jitsi Meet · `org.jitsi.meet`                          | FOSS video conferencing        |
+| Jomi (?) · `llc.app.jomi.jomi`                         | Unknown / sideloaded                                                                                                                                                                                                                                                                       |
+| Meet (Duo) · `com.google.android.apps.tachyon`         | Video calls                                                                                                                                                                                                                                                                                |
+| Gmail · `com.google.android.gm`                        | Email                                                                                                                                                                                                                                                                                      |
+| Thunderbird · `net.thunderbird.android`                | FOSS email client                                                                                                                                                                                                                                                                          |
+| Outlook · `com.microsoft.office.outlook`               | Work email                                                                                                                                                                                                                                                                                 |
+| Google Contacts · `com.google.android.contacts`        | Contacts                                                                                                                                                                                                                                                                                   |
+| Google Translate · `com.google.android.apps.translate` | Translation                                                                                                                                                                                                                                                                                |
+| RTranslator · `nie.translator.rtranslator`             | FOSS offline translation                                                                                                                                                                                                                                                                   |
+| Microsoft Teams · `com.microsoft.teams`                | Work meetings                                                                                                                                                                                                                                                                              |
+| Zoom · `us.zoom.videomeetings`                         | Video conferencing                                                                                                                                                                                                                                                                         |
+| Jitsi Meet · `org.jitsi.meet`                          | FOSS video conferencing                                                                                                                                                                                                                                                                    |
 
 ### Social / content
 
@@ -318,6 +317,8 @@ Snapshot taken **2026-12-20** via `dumpsys` / `getprop` (previous snapshots 2026
 ## Hygiene
 
 Every routine snapshot uses `adb shell dumpsys battery` for battery state, `adb shell getprop gsm.sim.operator.alpha` for active carriers, and `adb shell pm list packages -3` for the app list. Apps found under `com.example.*` or with unreadable package names are flagged — they usually come from personal dev builds or sideloading and should be reviewed (and usually removed).
+
+**2027-01-01 diff** vs the 2026-11-29 inventory (23 removed, 10 added, live count 222): removed **Uala**, **Takenos**, **Meru**, **Prex**, **FinityPay**, **Applemon Cash**, **Ubii**, **Todoticket**, **Card Suite Lite**, **Mercantil Seguros** (AR/VE fintech cleanup during the December reshuffle), plus **Carrefour**, **Eventbrite**, **KakaoTalk**, **LINE**, **Brave**, **Claude Aibo**, **Grok Companion**, **Yellw**, **MechaBreak/Exo**, **Snake Reborn**, **Doodle**, and unknown `uquxesec.yij`. Added: **BVC Móvil** `com.bvcmovil` (VE bank), **Fitbit** `com.fitbit.FitbitMobile`, Google Fit `com.google.android.apps.fitness`, **DroidPod** `me.hyunseob.droidpod`, **OpenCode mobile** (?) `ai.opencode.mobilecode`, and unidentified `com.macadamapp`, `me.peanut.wallet`, `net.oxog.phonebox.deskpanel`, `com.sesame.consumer`, `com.application.krece` — audit and label.
 
 ## Related
 
